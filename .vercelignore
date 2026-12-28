@@ -60,3 +60,8 @@ semester/*
 !docs/project-status.json
 !api/
 !api/project-status.js
+!room/
+!room/**
+!api/reviews.js
+!package.json
+!package-lock.json

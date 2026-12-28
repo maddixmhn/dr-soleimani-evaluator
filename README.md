@@ -6,6 +6,13 @@
 
 A Persian web dashboard that reads a file of agent events from the [Faran](https://github.com/maddixmhn/faran) virtual university and measures how the agents did. It is a course project. Everything is computed in the browser: no event leaves the device, and no language model is used.
 
+
+## Live room
+
+![Sievert's live room](docs/room-live.png)
+
+[Open the room](https://sievert-eval.vercel.app/room/room.html): a live score, bottlenecks and staff to look into. It connects to a campus by API or MCP, on this computer, over Cloudflare or over Tailscale, and it can only read. In tests on 30 simulated universities it found 177 of 180 planted weak staff by week 8 and wrongly named one person.
+
 ## What it measures
 
 - Completion rate from known states. An unknown state is never counted as success.

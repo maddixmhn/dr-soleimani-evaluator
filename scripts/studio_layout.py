@@ -71,7 +71,7 @@ def render_home():
   </main>
   <footer class="studio-footer"><div class="studio-wrap"><strong>{escape(m["name"])}</strong>
     <nav aria-label="پیوندهای پروژه">{link(m["peerName"],m["peer"])}{link("گیت‌هاب",m["github"])}</nav>
-    <span class="publisher-credit" dir="ltr"><bdi lang="en">Powered by</bdi> <a href="https://github.com/maddixmhn" rel="me"><bdi dir="rtl">محمد مهرانی</bdi></a></span>
+    <span class="publisher-credit" dir="ltr"><bdi lang="en">Powered by</bdi> <a href="https://maddix.ir" rel="me"><bdi dir="rtl">محمد مهرانی</bdi></a></span>
   </div></footer>
 </body>
 </html>
