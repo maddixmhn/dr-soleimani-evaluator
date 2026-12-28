@@ -2,7 +2,7 @@
 
 **Sievert** — an independent evaluator for agentic systems. Course project for Dr Soleimani’s *Evaluation of Computer Systems*. It measures the [Faran](https://github.com/maddixmhn/faran) agentic university: its agents, events and performance.
 
-[فارسی](README.fa.md) · [Live demo](https://mizan-eval.vercel.app) · [Presentation](https://mizan-eval.vercel.app/docs/presentation.html) · [Article, PDF](https://mizan-eval.vercel.app/docs/evaluation-article.pdf) · [Android app](https://github.com/maddixmhn/dr-soleimani-evaluator/releases)
+[فارسی](README.fa.md) · [Live demo](https://sievert-eval.vercel.app) · [Presentation](https://sievert-eval.vercel.app/docs/presentation.html) · [Article, PDF](https://sievert-eval.vercel.app/docs/evaluation-article.pdf) · [Android app](https://github.com/maddixmhn/sievert/releases)
 
 A Persian web dashboard that reads a file of agent events from the [Faran](https://github.com/maddixmhn/faran) virtual university and measures how the agents did. It is a course project. Everything is computed in the browser: no event leaves the device, and no language model is used.
 
@@ -61,7 +61,7 @@ An array of events, or an object with `contract` and `events`. Up to 50,000 even
 
 ## Android
 
-The signed APK and its SHA-256 are in [Releases](https://github.com/maddixmhn/dr-soleimani-evaluator/releases). It needs Android 7.0 or newer. To build an unsigned one you need Node.js 22, JDK 21 and Android SDK 36:
+The signed APK and its SHA-256 are in [Releases](https://github.com/maddixmhn/sievert/releases). It needs Android 7.0 or newer. To build an unsigned one you need Node.js 22, JDK 21 and Android SDK 36:
 
 ```bash
 npm ci

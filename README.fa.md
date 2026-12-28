@@ -6,15 +6,15 @@ _پروژهٔ درسی «ارزیابی سامانه‌های کامپیوتری
 
 <div align="center">
 
-[**صفحهٔ ارائهٔ درس**](https://mizan-eval.vercel.app/docs/presentation.html) · [**دانلود جزوهٔ ارائه (PDF)**](https://mizan-eval.vercel.app/docs/evaluation-presentation.pdf)
+[**صفحهٔ ارائهٔ درس**](https://sievert-eval.vercel.app/docs/presentation.html) · [**دانلود جزوهٔ ارائه (PDF)**](https://sievert-eval.vercel.app/docs/evaluation-presentation.pdf)
 
-[**دانلود مقالهٔ ارزیابی (PDF)**](https://mizan-eval.vercel.app/docs/evaluation-article.pdf) · [**خواندن مقاله**](docs/article.html) · [**راهنمای فارسی Docker**](docs/QUICKSTART-FA.md)
+[**دانلود مقالهٔ ارزیابی (PDF)**](https://sievert-eval.vercel.app/docs/evaluation-article.pdf) · [**خواندن مقاله**](docs/article.html) · [**راهنمای فارسی Docker**](docs/QUICKSTART-FA.md)
 
 </div>
 
 ## برنامهٔ Android
 
-فایل APK امضاشده به همراه SHA-256 در [GitHub Releases](https://github.com/maddixmhn/dr-soleimani-evaluator/releases) قرار می‌گیرد. برای ساخت از کد، Node.js 22، JDK 21 و Android SDK 36 نیاز است. حداقل نسخهٔ نصب Android 7.0 است.
+فایل APK امضاشده به همراه SHA-256 در [GitHub Releases](https://github.com/maddixmhn/sievert/releases) قرار می‌گیرد. برای ساخت از کد، Node.js 22، JDK 21 و Android SDK 36 نیاز است. حداقل نسخهٔ نصب Android 7.0 است.
 
 ```bash
 npm ci
@@ -43,8 +43,8 @@ docker compose up -d --build --wait
 - **درس:** ارزیابی کارایی سیستم‌های کامپیوتری
 - **استاد ارائه:** دکتر علی سلیمانی
 - **دانشجو:** محمد مهرانی
-- **مخزن:** [github.com/maddixmhn/dr-soleimani-evaluator](https://github.com/maddixmhn/dr-soleimani-evaluator)
-- **نسخهٔ نمایشی وب:** [mizan-eval.vercel.app](https://mizan-eval.vercel.app)
+- **مخزن:** [github.com/maddixmhn/sievert](https://github.com/maddixmhn/sievert)
+- **نسخهٔ نمایشی وب:** [sievert-eval.vercel.app](https://sievert-eval.vercel.app)
 - **سامانهٔ دانشگاه:** [فاران](https://github.com/maddixmhn/faran) · [نسخهٔ وب](https://faran-mu.vercel.app)
 
 ## این برنامه چه می‌کند؟
@@ -175,7 +175,7 @@ tests/                  آزمون‌های موجود برای هستهٔ مح�
 
 ## ارائه و دسترسی
 
-[سامانه](https://mizan-eval.vercel.app/) · [ارائهٔ درسی و نسخهٔ چاپی](https://mizan-eval.vercel.app/docs/seminar.html) · [مقاله](docs/ARTICLE.md) · [کد پروژه](https://github.com/maddixmhn/dr-soleimani-evaluator)
+[سامانه](https://sievert-eval.vercel.app/) · [ارائهٔ درسی و نسخهٔ چاپی](https://sievert-eval.vercel.app/docs/seminar.html) · [مقاله](docs/ARTICLE.md) · [کد پروژه](https://github.com/maddixmhn/sievert)
 گراف ایستای پنج فایل هستهٔ دو پروژه با Graphify شامل ۵۰ گره، ۷۱ رابطه و ۹ اجتماع است. برای سرویس خلاصهٔ اجرا نمادی استخراج نشد. [دادهٔ گراف](docs/code-graph.json)
 
 ## انتشار روی Cloudflare Pages

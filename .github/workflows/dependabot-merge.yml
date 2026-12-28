@@ -5,7 +5,7 @@ on: pull_request
 permissions: {}
 jobs:
   merge:
-    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.repository == 'maddixmhn/dr-soleimani-evaluator'
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.repository == 'maddixmhn/sievert'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions: { contents: write, pull-requests: write, checks: read }

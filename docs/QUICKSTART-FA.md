@@ -7,7 +7,7 @@
 Docker و Compose را آماده کن و این دستورات را اجرا کن:
 
 ```bash
-git clone https://github.com/maddixmhn/dr-soleimani-evaluator.git
+git clone https://github.com/maddixmhn/sievert.git
 cd dr-soleimani-evaluator
 docker compose up -d --build --wait
 ```
@@ -20,6 +20,6 @@ docker compose up -d --build --wait
 
 برای راه‌اندازی دانشگاه، ارزیاب، Moodle، Paperclip، n8n، worker و پایگاه‌های داده از اسکریپت مخزن فاران استفاده کن. اگر بستهٔ کامل بالا است، ارزیاب همان بسته از قبل در آدرس پیش‌فرض اجرا می‌شود. [راهنمای اجرای کامل فاران](https://github.com/maddixmhn/faran/blob/master/docs/QUICKSTART-FA.md)
 
-- [دانلود مقالهٔ ارزیابی کارایی](https://mizan-eval.vercel.app/docs/evaluation-article.pdf)
-- [خواندن مقاله در وب](https://mizan-eval.vercel.app/docs/article.html)
-- [سایت عمومی ارزیاب](https://mizan-eval.vercel.app/)
+- [دانلود مقالهٔ ارزیابی کارایی](https://sievert-eval.vercel.app/docs/evaluation-article.pdf)
+- [خواندن مقاله در وب](https://sievert-eval.vercel.app/docs/article.html)
+- [سایت عمومی ارزیاب](https://sievert-eval.vercel.app/)

@@ -12,11 +12,11 @@
 
 ## روش ارزیابی
 
-ابتدا قرارداد و کیفیت ورودی کنترل می‌شوند. تکرار یکسان و شناسهٔ متعارض جدا گزارش می‌شوند و وضعیت نامعلوم وارد مخرج نرخ تکمیل نمی‌شود. زمان انتظار از ورود تا شروع و زمان خدمت از شروع تا پایان سنجیده می‌شود. ماشین‌حساب روی داده‌های جدول یا JSON نگاشت ستون، توزیع و خروجی گزارش ارائه می‌کند. در بازپخش فرایند آموزشی، ارزیاب شناسهٔ رویداد و قاعده‌ای را که نقض شده است کنار هم نگه می‌دارد. [آزمایشگاه ارزیابی](https://dr-soleimani-evaluator.vercel.app/lab/index.html)
+ابتدا قرارداد و کیفیت ورودی کنترل می‌شوند. تکرار یکسان و شناسهٔ متعارض جدا گزارش می‌شوند و وضعیت نامعلوم وارد مخرج نرخ تکمیل نمی‌شود. زمان انتظار از ورود تا شروع و زمان خدمت از شروع تا پایان سنجیده می‌شود. ماشین‌حساب روی داده‌های جدول یا JSON نگاشت ستون، توزیع و خروجی گزارش ارائه می‌کند. در بازپخش فرایند آموزشی، ارزیاب شناسهٔ رویداد و قاعده‌ای را که نقض شده است کنار هم نگه می‌دارد. [آزمایشگاه ارزیابی](https://sievert-eval.vercel.app/lab/index.html)
 
 ## یافته‌ها
 
-در رد اجرای ۲۰، زمان سرتاسری ۲۸٬۶۳۳ میلی‌ثانیه ثبت شد. تقریباً ۵۱ درصد آن به فاصلهٔ تحویل تا شروع کار n8n مربوط بود. در سه مشاهدهٔ هر مسیر، میانهٔ زمان تا نخستین گره برای CLI برابر ۴۶٫۹۳۷ ثانیه و برای worker روشن برابر ۴٫۸۱۱ ثانیه بود. میانهٔ زمان صفی که مستقیم از Redis اندازه‌گیری شد ۶٫۷۵۵ میلی‌ثانیه بود. اندازهٔ نمونه برای تعمیم صدک‌های عملکرد به بار عملیاتی کافی نیست. [رد اجرای ثبت‌نام](https://dr-soleimani-evaluator.vercel.app/docs/registration-trace.json) · [جدول شواهد](https://faran-mu.vercel.app/docs/seminar-results.json)
+در رد اجرای ۲۰، زمان سرتاسری ۲۸٬۶۳۳ میلی‌ثانیه ثبت شد. تقریباً ۵۱ درصد آن به فاصلهٔ تحویل تا شروع کار n8n مربوط بود. در سه مشاهدهٔ هر مسیر، میانهٔ زمان تا نخستین گره برای CLI برابر ۴۶٫۹۳۷ ثانیه و برای worker روشن برابر ۴٫۸۱۱ ثانیه بود. میانهٔ زمان صفی که مستقیم از Redis اندازه‌گیری شد ۶٫۷۵۵ میلی‌ثانیه بود. اندازهٔ نمونه برای تعمیم صدک‌های عملکرد به بار عملیاتی کافی نیست. [رد اجرای ثبت‌نام](https://sievert-eval.vercel.app/docs/registration-trace.json) · [جدول شواهد](https://faran-mu.vercel.app/docs/seminar-results.json)
 
 ## نتیجه و دامنهٔ اعتبار
 
@@ -28,7 +28,7 @@
 
 ![نقشهٔ نمونهٔ جریان شواهد ارزیابی در ویرایشگر Homelable](homelable-evidence.jpg)
 
-<!-- figure destinations -->[باز کردن نقشهٔ تعاملی شواهد](https://dr-soleimani-evaluator.vercel.app/topology/index.html?design=evaluator-evidence)
+<!-- figure destinations -->[باز کردن نقشهٔ تعاملی شواهد](https://sievert-eval.vercel.app/topology/index.html?design=evaluator-evidence)
 
 ## منابع
 
@@ -64,7 +64,7 @@ Docker Desktop را راه‌اندازی کنید و با docker ps بالا ب
 
 ![تصویر گزارش خروجی اجرای محلی](execution-evidence.png)
 
-<!-- figure destinations -->[رسید بایگانی‌شدهٔ اجرای ثبت‌نام](https://dr-soleimani-evaluator.vercel.app/docs/execution-evidence.json)
+<!-- figure destinations -->[رسید بایگانی‌شدهٔ اجرای ثبت‌نام](https://sievert-eval.vercel.app/docs/execution-evidence.json)
 
 
 ## ضمیمهٔ فنی زبان‌ها و الگوریتم‌ها
@@ -107,22 +107,22 @@ measure.mjs زمان‌های معتبر را مرتب می‌کند و صدک �
 
 ![صفحهٔ عمومی پروژه و مسیر ورود به داشبورد و اسناد](faculty-home.png)
 
-<!-- figure destinations -->[باز کردن صفحهٔ عمومی فعلی](https://dr-soleimani-evaluator.vercel.app/)
+<!-- figure destinations -->[باز کردن صفحهٔ عمومی فعلی](https://sievert-eval.vercel.app/)
 
 ![دفتر رویدادهای نیمسال آزمایشی در نسخهٔ وب](faculty-semester.png)
 
-<!-- figure destinations -->[باز کردن دفتر نیمسال در وب](https://dr-soleimani-evaluator.vercel.app/docs/semester-web.html)
+<!-- figure destinations -->[باز کردن دفتر نیمسال در وب](https://sievert-eval.vercel.app/docs/semester-web.html)
 
 
 ## نمودارهای معماری و گردش‌کار
 
 ![معماری ثبت‌نام و مسیر تحویل شواهد از Paperclip تا ارزیاب](service-graph.svg)
 
-<!-- figure destinations -->[نقشهٔ تعاملی مرتبط](https://dr-soleimani-evaluator.vercel.app/topology/index.html?design=evaluator-evidence) · [نسخهٔ کامل نمودار](https://dr-soleimani-evaluator.vercel.app/docs/service-graph.svg)
+<!-- figure destinations -->[نقشهٔ تعاملی مرتبط](https://sievert-eval.vercel.app/topology/index.html?design=evaluator-evidence) · [نسخهٔ کامل نمودار](https://sievert-eval.vercel.app/docs/service-graph.svg)
 
 ![نمودار گردش‌کار نیمسال بر اساس گره‌های فایل تعریف n8n](semester-workflow.svg)
 
-<!-- figure destinations -->[مرور گردش‌کارها و دفتر اجرا در وب](https://dr-soleimani-evaluator.vercel.app/lab/index.html#university) · [نسخهٔ کامل نمودار](https://dr-soleimani-evaluator.vercel.app/docs/semester-workflow.svg)
+<!-- figure destinations -->[مرور گردش‌کارها و دفتر اجرا در وب](https://sievert-eval.vercel.app/lab/index.html#university) · [نسخهٔ کامل نمودار](https://sievert-eval.vercel.app/docs/semester-workflow.svg)
 
 <!-- BEGIN SYSTEM ASSESSMENT -->
 ## ارزیابی نسخهٔ جاری سامانهٔ فاران و ارزیاب مستقل
@@ -191,7 +191,7 @@ measure.mjs زمان‌های معتبر را مرتب می‌کند و صدک �
 | Vercel | انتشار سایت و بوم و مقاله با بستهٔ ایستا | وضعیت انتشار و خود مسیر عمومی قابل بررسی‌اند. استقرار وب به‌تنهایی اجرای دائم Paperclip، n8n یا Moodle را اثبات نمی‌کند |
 | PWA و Android | فایل manifest و service worker و پوستهٔ Capacitor. ساخت Android با Gradle و امضا | وجود محتوا و امضای APK ارزیاب ۱٫۲٫۰ و دانلود عمومی بررسی شده‌اند. نسخهٔ وب تازه‌تر از آن APK است و اجرای اپ روی دستگاه واقعی هنوز دادهٔ آزمون ندارد |
 
-شش تعریف گردش‌کار در کاتالوگ شامل وضعیت نقش‌ها، تاریخچهٔ اجرا برای ارزیاب، سلامت Paperclip، ادارهٔ نیمسال با چهار مدیر، وضعیت یکپارچهٔ Paperclip و پایش تسک‌های Paperclip است. کاتالوگ از نام و پیوند گره‌ها ساخته شده تا توپولوژی فرایند قابل ممیزی باشد. وضعیت ثبت‌شدهٔ هر اجرای خاص از سطر آرشیو و شناسهٔ اجرا می‌آید و از وجود یک تعریف قابل اجرا استنتاج نمی‌شود. [کاتالوگ نقش‌ها، کارها و گردش‌کارها](https://dr-soleimani-evaluator.vercel.app/lab/catalog.json)
+شش تعریف گردش‌کار در کاتالوگ شامل وضعیت نقش‌ها، تاریخچهٔ اجرا برای ارزیاب، سلامت Paperclip، ادارهٔ نیمسال با چهار مدیر، وضعیت یکپارچهٔ Paperclip و پایش تسک‌های Paperclip است. کاتالوگ از نام و پیوند گره‌ها ساخته شده تا توپولوژی فرایند قابل ممیزی باشد. وضعیت ثبت‌شدهٔ هر اجرای خاص از سطر آرشیو و شناسهٔ اجرا می‌آید و از وجود یک تعریف قابل اجرا استنتاج نمی‌شود. [کاتالوگ نقش‌ها، کارها و گردش‌کارها](https://sievert-eval.vercel.app/lab/catalog.json)
 
 | گردش‌کار | شواهد تعریف و هدف عملیاتی |
 |---|---|
@@ -243,7 +243,7 @@ measure.mjs زمان‌های معتبر را مرتب می‌کند و صدک �
 | زنده‌بودن عملیات | سایت ایستا و محیط اجرای آزمایشی مرزهای جدا دارند | کنترل دسترسی، نگهداری امن شواهد مستمر، مشاهدهٔ قطعی سرویس و آزمون بازیابی |
 | کیفیت تصمیم آموزشی و پوشش ایجنت‌ها | نگاشت نقش و سابقهٔ اجرا وجود دارد | تعریف روبریک ویژهٔ هر نوع نقش و آزمون کار مستقل با شاهد قابل بازبینی |
 
-برای بازبینی ریزداده می‌توان شناسهٔ نقش یا دانشجو را از نوار بالای نقشه جست‌وجو کرد. جدول برنامهٔ آزمایشی و دفتر اجرا از گزارش قابل دانلودند. برای انتخاب ابزار، مبنای کار بازاستفاده از Homelable، Moodle، Paperclip، n8n و Papa Parse با حفظ مرز داده و نقش بوده است. توضیح یک قابلیت در نقشه برای قبول آزمون اجرای آن کافی نیست. [نمای سازمانی](https://faran-mu.vercel.app/topology/index.html?design=faran-official-structure) · [نمای تمام نقش‌ها و دانشجویان](https://faran-mu.vercel.app/topology/index.html?design=faran-university) · [آزمایشگاه ارزیابی](https://dr-soleimani-evaluator.vercel.app/lab/index.html)
+برای بازبینی ریزداده می‌توان شناسهٔ نقش یا دانشجو را از نوار بالای نقشه جست‌وجو کرد. جدول برنامهٔ آزمایشی و دفتر اجرا از گزارش قابل دانلودند. برای انتخاب ابزار، مبنای کار بازاستفاده از Homelable، Moodle، Paperclip، n8n و Papa Parse با حفظ مرز داده و نقش بوده است. توضیح یک قابلیت در نقشه برای قبول آزمون اجرای آن کافی نیست. [نمای سازمانی](https://faran-mu.vercel.app/topology/index.html?design=faran-official-structure) · [نمای تمام نقش‌ها و دانشجویان](https://faran-mu.vercel.app/topology/index.html?design=faran-university) · [آزمایشگاه ارزیابی](https://sievert-eval.vercel.app/lab/index.html)
 
 ### منابع تکمیلی
 

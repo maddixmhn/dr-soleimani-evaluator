@@ -11,7 +11,7 @@
   "previewLabel": "باز کردن آزمایشگاه داده",
   "peer": "https://faran-mu.vercel.app",
   "peerName": "دانشگاه دیجیتال فاران",
-  "github": "https://github.com/maddixmhn/dr-soleimani-evaluator",
+  "github": "https://github.com/maddixmhn/sievert",
   "nav": [
     [
       "ابزارهای تحلیل",
@@ -91,7 +91,7 @@
     [
       "برنامهٔ اندروید ارزیاب",
       "نسخهٔ ۱٫۴٫۰، نصب مستقیم روی Android ۷ و بالاتر.",
-      "https://github.com/maddixmhn/dr-soleimani-evaluator/releases/download/android-v1.4.0/dr-soleimani-evaluator-1.4.0.apk",
+      "https://github.com/maddixmhn/sievert/releases/download/android-v1.4.0/dr-soleimani-evaluator-1.4.0.apk",
       "APK"
     ],
     [
