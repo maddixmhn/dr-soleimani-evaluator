@@ -37,3 +37,12 @@ test('reviews: checked, limited, and text hidden until approved', async () => {
   assert.equal((await call('POST', { ...good, website: 'spam' })).statusCode, 200); assert.equal(files.size, 1);
   for (let i = 0; i < 4; i++) await call('POST', good); assert.equal((await call('POST', good)).statusCode, 429);
 });
+
+test('reviews: the Android app may read and write them', async () => {
+  const run = make({ all: async () => [], save: async () => {} }, {}), head = {};
+  const res = { setHeader: (k, v) => { head[k] = v; }, end() {} };
+  await run({ method: 'OPTIONS', headers: { origin: 'https://localhost' } }, res);
+  assert.equal(res.statusCode, 204);
+  assert.equal(head['access-control-allow-origin'], 'https://localhost');
+  assert.equal(head['access-control-allow-headers'], 'content-type');
+});

@@ -17,6 +17,8 @@ const blobs = () => { const load = import('@vercel/blob'); return {
 function make(store, env = process.env) {
   const seen = new Map();
   return async (req, res) => {
+    res.setHeader('access-control-allow-origin', 'https://localhost'); res.setHeader('access-control-allow-headers', 'content-type'); // the Android app
+    if (req.method === 'OPTIONS') { res.statusCode = 204; return res.end(); }
     const send = (code, body, open) => { res.statusCode = code; res.setHeader('content-type', 'application/json; charset=utf-8'); res.setHeader('cache-control', open && code === 200 ? 'public, max-age=0, s-maxage=20' : 'no-store'); res.end(JSON.stringify(body)); };
     try {
       const key = /^Bearer (.{20,})$/.exec(req.headers.authorization || '')?.[1], owner = !!(key && env.REVIEW_KEY && same(key, env.REVIEW_KEY));

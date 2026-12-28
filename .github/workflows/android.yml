@@ -7,7 +7,7 @@ on:
       - .github/workflows/android.yml
       - android/**
       - android-documents.js
-      - app.js
+      - app.js - room/** - lab/**
       - copy-web.mjs
       - package-lock.json
       - capacitor.config.json

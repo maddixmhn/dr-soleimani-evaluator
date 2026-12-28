@@ -51,11 +51,12 @@ $('save').onclick = () => { if (!result) return; const a = el('a', { href: URL.c
 $('print').onclick = () => print(); $('lang').onclick = () => { en = !en; try { localStorage.setItem('lang', loc()); } catch {} words(); };
 
 for (let i = 1; i <= 5; i++) document.querySelector('.stars').append(el('label', {}, el('input', { type: 'radio', name: 'score', value: i, required: true }), ''+i));
+const REVIEWS = `${location.origin === 'https://localhost' ? 'https://sievert-eval.vercel.app' : ''}/api/reviews`; // the Android app runs on https://localhost, without a server
 async function reviews() {
-  try { const r = await fetch('/api/reviews'); if (!r.ok) throw 0; const j = await r.json();
+  try { const r = await fetch(REVIEWS); if (!r.ok) throw 0; const j = await r.json();
     $('reviews').replaceChildren(...j.projects.map(p => el('div', { className: 'pair' }, p.id === 'faran' ? 'Faran' : 'Sievert', el('b', { className: 'num', textContent: p.count ? `${n(p.average, 1)} / ${n(5)} · ${n(p.count)} ${en ? 'reviews' : 'نظر'}` : (en ? 'No reviews yet' : 'هنوز نظری ثبت نشده') }))), ...j.reviews.map(v => el('p', {}, el('b', { textContent: `${v.name}${v.role ? `، ${v.role}` : ''}: ` }), v.text)));
   } catch { $('reviews').textContent = en ? 'Reviews cannot be loaded now.' : 'نظرها الان بارگذاری نمی‌شوند.'; }
 }
-$('reviewForm').onsubmit = async e => { e.preventDefault(); const b = Object.fromEntries(new FormData(e.target)); b.score = Number(b.score); const r = await fetch('/api/reviews', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }).catch(() => null); $('reviewNote').textContent = r?.ok ? (en ? 'Thank you, your review is saved.' : 'سپاسگزارم، نظر شما ثبت شد.') : (en ? 'It was not saved. Please try again later.' : 'ثبت نشد. لطفاً کمی بعد دوباره امتحان کنید.'); if (r?.ok) { e.target.reset(); reviews(); } };
+$('reviewForm').onsubmit = async e => { e.preventDefault(); const b = Object.fromEntries(new FormData(e.target)); b.score = Number(b.score); const r = await fetch(REVIEWS, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }).catch(() => null); $('reviewNote').textContent = r?.ok ? (en ? 'Thank you, your review is saved.' : 'سپاسگزارم، نظر شما ثبت شد.') : (en ? 'It was not saved. Please try again later.' : 'ثبت نشد. لطفاً کمی بعد دوباره امتحان کنید.'); if (r?.ok) { e.target.reset(); reviews(); } };
 const want = new URLSearchParams(location.search).get('project'); if (want === 'sievert') $('reviewForm').elements.project.value = want;
 words(); demo().then(s => source || use(s)).catch(() => { $('when').textContent = t('lost'); });
