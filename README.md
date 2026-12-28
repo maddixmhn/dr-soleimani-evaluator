@@ -1,6 +1,8 @@
-# Dr Soleimani Evaluator
+# Mizan
 
-[فارسی](README.fa.md) · [Live demo](https://dr-soleimani-evaluator.vercel.app) · [Presentation](https://dr-soleimani-evaluator.vercel.app/docs/presentation.html) · [Article, PDF](https://dr-soleimani-evaluator.vercel.app/docs/evaluation-article.pdf) · [Android app](https://github.com/maddixmhn/dr-soleimani-evaluator/releases)
+**میزان** — an independent evaluator for agentic systems. Course project for Dr Soleimani’s *Evaluation of Computer Systems*. It measures the [Faran](https://github.com/maddixmhn/faran) agentic university: its agents, events and performance.
+
+[فارسی](README.fa.md) · [Live demo](https://mizan.vercel.app) · [Presentation](https://mizan.vercel.app/docs/presentation.html) · [Article, PDF](https://mizan.vercel.app/docs/evaluation-article.pdf) · [Android app](https://github.com/maddixmhn/dr-soleimani-evaluator/releases)
 
 A Persian web dashboard that reads a file of agent events from the [Faran](https://github.com/maddixmhn/faran) virtual university and measures how the agents did. It is a course project. Everything is computed in the browser: no event leaves the device, and no language model is used.
 
