@@ -6,9 +6,9 @@ _پروژهٔ درسی «ارزیابی سامانه‌های کامپیوتری
 
 <div align="center">
 
-[**صفحهٔ ارائهٔ درس**](https://mizan.vercel.app/docs/presentation.html) · [**دانلود جزوهٔ ارائه (PDF)**](https://mizan.vercel.app/docs/evaluation-presentation.pdf)
+[**صفحهٔ ارائهٔ درس**](https://mizan-eval.vercel.app/docs/presentation.html) · [**دانلود جزوهٔ ارائه (PDF)**](https://mizan-eval.vercel.app/docs/evaluation-presentation.pdf)
 
-[**دانلود مقالهٔ ارزیابی (PDF)**](https://mizan.vercel.app/docs/evaluation-article.pdf) · [**خواندن مقاله**](docs/article.html) · [**راهنمای فارسی Docker**](docs/QUICKSTART-FA.md)
+[**دانلود مقالهٔ ارزیابی (PDF)**](https://mizan-eval.vercel.app/docs/evaluation-article.pdf) · [**خواندن مقاله**](docs/article.html) · [**راهنمای فارسی Docker**](docs/QUICKSTART-FA.md)
 
 </div>
 
@@ -44,7 +44,7 @@ docker compose up -d --build --wait
 - **استاد ارائه:** دکتر علی سلیمانی
 - **دانشجو:** محمد مهرانی
 - **مخزن:** [github.com/maddixmhn/dr-soleimani-evaluator](https://github.com/maddixmhn/dr-soleimani-evaluator)
-- **نسخهٔ نمایشی وب:** [mizan.vercel.app](https://mizan.vercel.app)
+- **نسخهٔ نمایشی وب:** [mizan-eval.vercel.app](https://mizan-eval.vercel.app)
 - **سامانهٔ دانشگاه:** [فاران](https://github.com/maddixmhn/faran) · [نسخهٔ وب](https://faran-mu.vercel.app)
 
 ## این برنامه چه می‌کند؟
@@ -175,7 +175,7 @@ tests/                  آزمون‌های موجود برای هستهٔ مح�
 
 ## ارائه و دسترسی
 
-[سامانه](https://mizan.vercel.app/) · [ارائهٔ درسی و نسخهٔ چاپی](https://mizan.vercel.app/docs/seminar.html) · [مقاله](docs/ARTICLE.md) · [کد پروژه](https://github.com/maddixmhn/dr-soleimani-evaluator)
+[سامانه](https://mizan-eval.vercel.app/) · [ارائهٔ درسی و نسخهٔ چاپی](https://mizan-eval.vercel.app/docs/seminar.html) · [مقاله](docs/ARTICLE.md) · [کد پروژه](https://github.com/maddixmhn/dr-soleimani-evaluator)
 گراف ایستای پنج فایل هستهٔ دو پروژه با Graphify شامل ۵۰ گره، ۷۱ رابطه و ۹ اجتماع است. برای سرویس خلاصهٔ اجرا نمادی استخراج نشد. [دادهٔ گراف](docs/code-graph.json)
 
 ## انتشار روی Cloudflare Pages

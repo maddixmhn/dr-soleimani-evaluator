@@ -20,6 +20,6 @@ docker compose up -d --build --wait
 
 برای راه‌اندازی دانشگاه، ارزیاب، Moodle، Paperclip، n8n، worker و پایگاه‌های داده از اسکریپت مخزن فاران استفاده کن. اگر بستهٔ کامل بالا است، ارزیاب همان بسته از قبل در آدرس پیش‌فرض اجرا می‌شود. [راهنمای اجرای کامل فاران](https://github.com/maddixmhn/faran/blob/master/docs/QUICKSTART-FA.md)
 
-- [دانلود مقالهٔ ارزیابی کارایی](https://mizan.vercel.app/docs/evaluation-article.pdf)
-- [خواندن مقاله در وب](https://mizan.vercel.app/docs/article.html)
-- [سایت عمومی ارزیاب](https://mizan.vercel.app/)
+- [دانلود مقالهٔ ارزیابی کارایی](https://mizan-eval.vercel.app/docs/evaluation-article.pdf)
+- [خواندن مقاله در وب](https://mizan-eval.vercel.app/docs/article.html)
+- [سایت عمومی ارزیاب](https://mizan-eval.vercel.app/)

@@ -6,4 +6,4 @@
 
 **What it evaluates:** the [Faran](https://github.com/maddixmhn/faran) agentic virtual university — its agents, events, completion and cost — from evidence files, with no unknown state counted as success.
 
-**Wordmark:** `میزان` in black and white, small-caps subtitle `ارزیاب مستقل`. Live: https://mizan.vercel.app
+**Wordmark:** `میزان` in black and white, small-caps subtitle `ارزیاب مستقل`. Live: https://mizan-eval.vercel.app
