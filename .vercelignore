@@ -7,7 +7,7 @@
 !icon.svg
 !sw.js
 !manifest.webmanifest
-!docs/
+!docs
 docs/*
 !docs/*.md
 !docs/seminar.html
@@ -17,7 +17,7 @@ docs/*
 !docs/presentation.css
 !docs/evaluation-presentation.pdf
 
-!semester/
+!semester
 semester/*
 !semester/events.json
 
@@ -46,11 +46,11 @@ semester/*
 
 !docs/evaluation-article.pdf
 
-!topology/
+!topology
 !topology/**
 !docs/homelable-evidence.jpg
 
-!lab/
+!lab
 !lab/**
 !docs/verified-organization.jpg
 !docs/verified-evaluation-lab.jpg
@@ -58,9 +58,9 @@ semester/*
 !studio.css
 !studio.js
 !docs/project-status.json
-!api/
+!api
 !api/project-status.js
-!room/
+!room
 !room/**
 !api/reviews.js
 !package.json
