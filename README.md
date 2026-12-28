@@ -1,6 +1,6 @@
-# Mizan
+# Sievert
 
-**میزان** — an independent evaluator for agentic systems. Course project for Dr Soleimani’s *Evaluation of Computer Systems*. It measures the [Faran](https://github.com/maddixmhn/faran) agentic university: its agents, events and performance.
+**Sievert** — an independent evaluator for agentic systems. Course project for Dr Soleimani’s *Evaluation of Computer Systems*. It measures the [Faran](https://github.com/maddixmhn/faran) agentic university: its agents, events and performance.
 
 [فارسی](README.fa.md) · [Live demo](https://mizan-eval.vercel.app) · [Presentation](https://mizan-eval.vercel.app/docs/presentation.html) · [Article, PDF](https://mizan-eval.vercel.app/docs/evaluation-article.pdf) · [Android app](https://github.com/maddixmhn/dr-soleimani-evaluator/releases)
 
