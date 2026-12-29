@@ -1,4 +1,4 @@
-// With an existing Playwright installation, pass a local Perkan URL as the first argument.
+// With an existing Playwright installation, pass a local X-RAY URL as the first argument.
 import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
 const {chromium}=createRequire(import.meta.url)('playwright')
@@ -21,7 +21,7 @@ try{
     await page.click('#launch')
     await page.selectOption('#set','file')
     await page.setInputFiles('#file',{name:'cases.json',mimeType:'application/json',buffer:Buffer.from('[{"input":"18 / 3","target":"6"}]')})
-    await page.fill('#source','Perkan demo')
+    await page.fill('#source','X-RAY demo')
     await page.fill('#license','MIT')
     await page.click('.start')
     await page.waitForSelector('#table:enabled')
@@ -49,6 +49,14 @@ try{
     await page.evaluate(()=>window.scrollTo(0,0))
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
     await page.screenshot({path:`perkan-${lang}-${width}.png`,fullPage:true})
+    await page.evaluate(()=>{
+      const [run]=JSON.parse(localStorage.perkanRuns)
+      localStorage.perkanRuns=JSON.stringify([{...run,demo:true,source:'Perkan'}])
+    })
+    await page.reload()
+    await page.click('#table')
+    assert.equal(await page.locator('#report bdi').first().textContent(),'X-RAY')
+    assert.equal(await page.locator('tbody tr').count(),1)
     assert.deepEqual(errors,[])
     await page.close()
   }

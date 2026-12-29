@@ -1,12 +1,12 @@
 import {hall,benches} from './hall.mjs'
-import {formats,examples,parse,runCase,agreement,compare,newer} from './run.mjs'
+import {formats,examples,parse,runCase,agreement,compare,newer,savedRuns} from './run.mjs'
 const $=id=>document.getElementById(id)
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 if(['#tools','#downloads'].includes(location.hash))location.replace('archive.html'+location.hash)
 let fa=false,history=[],busy=false,active=null,prior=0,uploaded,selection='inspect',agent='full',modelName='',judge='',warning=''
 try{
   fa=localStorage.lang==='fa'
-  history=JSON.parse(localStorage.perkanRuns||'[]')
+  history=savedRuns(localStorage)
   active=history[0]
 }catch{}
 const t=(a,b)=>fa?b:a
@@ -48,7 +48,7 @@ function report(){
   const ruleName={equals:t('Equals','برابر با'),contains:t('Contains','شامل'),icontains:t('Contains, ignoring case','شامل، بدون توجه به بزرگی حروف')}
   const controls=single?`<div class="line"><button id="prev" ${index?'':'disabled'}>${t('Previous','قبلی')}</button><b>${num(index+1)} / ${num(r.rows.length)}${demo}</b><button id="next" ${index+1<r.rows.length?'':'disabled'}>${t('Next','بعدی')}</button></div>`:''
   $('report').innerHTML=`<h2>${busy?t('Running','در حال اجرا'):t('Report','گزارش')} · ${esc(label(r.agent))}${demo}</h2>
-  <p>${date(r.time)} · ${esc(r.source)} · ${esc(r.license)} · ${formats[r.format][0]}</p>
+  <p>${date(r.time)} · <bdi>${esc(r.source)}</bdi> · ${esc(r.license)} · ${formats[r.format][0]}</p>
   <p>${t('Passed','قبول')} ${score(r)}${demo} · ${t('Cases completed','موارد انجام‌شده')} ${num(r.rows.length)} / ${num(r.total)}</p>
   ${older.length?`<label>${t('Compare with','مقایسه با')}<select id="prior">${older.map((h,i)=>option(i,date(h.time)+' · '+label(h.agent)+' · '+score(h)+demo,prior)).join('')}</select></label>`:''}
   ${old?`<p>${t('New failures by case','شمارهٔ موارد تازه ردشده')} · ${compare(r.rows,old).map(num).join('، ')||t('None','هیچ‌کدام')}</p>`:''}
@@ -71,9 +71,9 @@ function report(){
 function draw(){
   document.documentElement.lang=fa?'fa':'en'
   document.documentElement.dir=fa?'rtl':'ltr'
-  document.title='Perkan · '+t('Control room','اتاق کنترل')
-  $('desk').innerHTML=`<header><img src="icon.svg" alt="ARX"><strong>${t('Perkan','پرکان')}</strong>
-  <nav><a href="room/room.html">${t('Faran monitor','پایش فاران')}</a><a href="archive.html">${t('Course archive','بایگانی درس')}</a><button id="setup">${t('Install','نصب')}</button></nav>
+  document.title=t('X-RAY', '\u2066X-RAY\u2069')+' · '+t('Control room','اتاق کنترل')
+  $('desk').innerHTML=`<header><img src="icon.svg" alt=""><strong>${t('X-RAY','\u2066X-RAY\u2069')}</strong>
+  <nav><a href="room/room.html">${t('FaranLMS monitor','پایش FaranLMS')}</a><a href="archive.html">${t('Course archive','بایگانی درس')}</a><button id="setup">${t('Install','نصب')}</button></nav>
   <button id="lang">${t('فارسی','English')}</button></header>
   <div class="line facts"><h1>${t('Testing hall','سالن آزمون')}</h1>
   <span id="status" role="status">${t('No runs yet','هنوز اجرایی ثبت نشده')}</span></div>
@@ -89,7 +89,7 @@ function draw(){
   <details><summary>${t('Import formats and sources','قالب‌ها و منابع')}</summary>
   <p>${t('Inspect AI uses text input and target. For promptfoo, supply vars and equals, contains or icontains assertions. One plain prompt template is supported. Up to 100 cases and 250 KB.','در Inspect AI مقدار input و target باید متن باشد. در promptfoo از vars و قواعد equals، contains یا icontains و یک الگوی ساده استفاده کنید. حداکثر ۱۰۰ مورد و ۲۵۰ کیلوبایت.')}</p>
   ${Object.values(formats).map(([v,url])=>'<a href="'+url+'">'+v+'</a> · MIT').join(' / ')}
-  <p>${t('Demo cases by Perkan · MIT. Imported cases have their own licence.','آزمون‌های نمونه از پرکان با مجوز MIT هستند. آزمون‌های واردشده مجوز خود را دارند.')}</p></details>
+  <p>${t('Demo cases by X-RAY · MIT. Imported cases have their own licence.','آزمون‌های نمونه از \u2066X-RAY\u2069 با مجوز MIT هستند. آزمون‌های واردشده مجوز خود را دارند.')}</p></details>
   <details><summary>${t('Optional model judge','داوری اختیاری با مدل')}</summary>
   <label>${t('Ollama judge name','نام داور در Ollama')}<input id="judge" value="${esc(judge)}"></label>
   <p>${t('Rules decide the mark. The judge receives each question, answer and rule on this device. Leave blank to skip.','قاعده نمره را تعیین می‌کند. داور روی همین دستگاه پرسش، پاسخ و قاعده را می‌گیرد. برای رد کردن این مرحله کادر را خالی بگذارید.')}</p></details>
@@ -98,10 +98,10 @@ function draw(){
   <p role="status" id="notice"></p></dialog><dialog id="results"><button class="close">${t('Close','بستن')}</button>
   ${history.length?`<label>${t('Saved runs','اجراهای ذخیره‌شده')}<select id="past">${history.map((r,i)=>option(i,date(r.time)+' · '+label(r.agent)+' · '+score(r)+(r.demo?t(' demo',' نمونه'):''),history.indexOf(active))).join('')}</select></label>`:''}
   <div id="report"></div></dialog><dialog id="tools"><button class="close">${t('Close','بستن')}</button>
-  <section id="install"><h2>${t('Install Perkan','نصب پرکان')}</h2>
+  <section id="install"><h2>${t('Install X-RAY','نصب \u2066X-RAY\u2069')}</h2>
   <p>${t('Choose a system. Copy each command into a terminal with Git and Docker Compose. Run from the same parent folder. Remove deletes the containers and local image.','سیستم را انتخاب کنید. هر دستور را در پایانه با گیت و داکر کامپوز از یک پوشه اجرا کنید. حذف، کانتینرها و تصویر محلی را پاک می‌کند.')}</p>
   <div class="line">${['macOS','Windows','Linux'].map(os=>'<button data-os>'+os+'</button>').join('')}</div><div id="commands"></div></section>
-  <section>Android · 1.6.0 <button id="update">${t('Check for updates','بررسی به‌روزرسانی')}</button><p role="status" id="release"></p></section></dialog>`
+  <section>Android · 1.7.0 <button id="update">${t('Check for updates','بررسی به‌روزرسانی')}</button><p role="status" id="release"></p></section></dialog>`
   $('stage').prepend(canvas)
   summary()
   document.querySelectorAll('.close').forEach(el=>el.onclick=()=>el.closest('dialog').close())
@@ -139,7 +139,7 @@ async function start(e){
     const demo=selection==='inspect'||selection==='promptfoo',file=$('file').files?.[0]
     if(selection==='file'&&file.size>250000)throw Error()
     const {format,cases}=selection==='reuse'?uploaded:parse(demo?JSON.stringify(examples[selection]):await file.text())
-    const source=demo?'Perkan':selection==='reuse'?uploaded.source:$('source').value.trim(),license=demo?'MIT':selection==='reuse'?uploaded.license:$('license').value.trim()
+    const source=demo?'X-RAY':selection==='reuse'?uploaded.source:$('source').value.trim(),license=demo?'MIT':selection==='reuse'?uploaded.license:$('license').value.trim()
     const name=agent==='ollama'?modelName.trim():agent
     if(!source||!license||!name||agent==='ollama'&&['basic','full'].includes(name))throw Error()
     active={time:Date.now(),id:JSON.stringify([format,cases,demo]),agent:name,judge:judge.trim(),source,license,format,demo,total:cases.length,rows:[]}

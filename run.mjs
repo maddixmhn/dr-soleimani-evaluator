@@ -82,5 +82,10 @@ export function compare(rows,old){
 }
 export function newer(tag){
   const m=/^(?:android-)?v?(\d+)\.(\d+)\.(\d+)$/.exec(tag)
-  return !!m && m.slice(1).map((v,i)=>Number(v)-[1,6,0][i]).find(v=>v!==0)>0
+  return !!m && m.slice(1).map((v,i)=>Number(v)-[1,7,0][i]).find(v=>v!==0)>0
+}
+
+export function savedRuns(storage){
+  return JSON.parse(storage.perkanRuns || '[]').map(run =>
+    run.demo && /^(perkan|sievert)$/i.test(run.source) ? {...run, source:'X-RAY'} : run)
 }

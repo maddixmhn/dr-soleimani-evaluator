@@ -1,6 +1,6 @@
 {
-  "name": "Perkan | ارزیاب مستقل",
-  "mark": "S",
+  "name": "\u2066X-RAY\u2069 | ارزیاب مستقل",
+  "mark": "X",
   "theme": "evaluator",
   "course": "ارزیابی کارایی سیستم‌های کامپیوتری · دکتر علی سلیمانی",
   "headline": "از شواهد اجرا تا تصمیم ظرفیت",
@@ -10,7 +10,7 @@
   "preview": "/lab/index.html",
   "previewLabel": "باز کردن آزمایشگاه داده",
   "peer": "https://faran-mu.vercel.app",
-  "peerName": "دانشگاه دیجیتال فاران",
+  "peerName": "دانشگاه دیجیتال FaranLMS",
   "github": "https://github.com/maddixmhn/sievert",
   "nav": [
     [
@@ -64,7 +64,7 @@
       "مدل تحلیلی"
     ],
     [
-      "رد ثبت‌نام فاران",
+      "رد ثبت‌نام FaranLMS",
       "مشاهدهٔ انتظار، خدمت و تحویل در سه مرحله.",
       "/docs/registration-trace.json",
       "دادهٔ JSON"
@@ -94,7 +94,7 @@
       "دادهٔ JSON"
     ],
     [
-      "مؤسسه و محیط آزمایشی فاران",
+      "مؤسسه و محیط آزمایشی FaranLMS",
       "درگاه دانشگاه همراه و آزمایش گردش‌کار.",
       "https://faran-mu.vercel.app/",
       "پروژهٔ همراه"

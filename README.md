@@ -1,6 +1,6 @@
-# Perkan
+# X-RAY
 
-**Perkan** — an independent evaluator for agentic systems. Course project for Dr Soleimani’s *Evaluation of Computer Systems*. It measures the [Faran](https://github.com/maddixmhn/faran) agentic university: its agents, events and performance.
+**X-RAY** — an independent evaluator for agentic systems. Course project for Dr Soleimani’s *Evaluation of Computer Systems*. It measures the [FaranLMS](https://github.com/maddixmhn/faran) agentic university: its agents, events and performance.
 
 [فارسی](README.fa.md) · [Live demo](https://sievert-eval.vercel.app) · [Presentation](https://sievert-eval.vercel.app/docs/presentation.html) · [Article, PDF](https://sievert-eval.vercel.app/docs/evaluation-article.pdf) · [Android app](https://github.com/maddixmhn/sievert/releases)
 
@@ -8,7 +8,7 @@
 
 Start a calculator run, then switch to Add and subtract. Compare the failed cases with the first report. The browser keeps up to 20 reports locally, including prompts and answers. Use public data. The previous home page is in [Course archive](archive.html).
 
-The importers target [promptfoo 0.110.0](https://www.npmjs.com/package/promptfoo/v/0.110.0) and [Inspect AI 0.3.100](https://pypi.org/project/inspect-ai/0.3.100/) file formats. Both projects use MIT. Perkan reads data directly without executing either framework. Check the dataset licence separately.
+The importers target [promptfoo 0.110.0](https://www.npmjs.com/package/promptfoo/v/0.110.0) and [Inspect AI 0.3.100](https://pypi.org/project/inspect-ai/0.3.100/) file formats. Both projects use MIT. X-RAY reads data directly without executing either framework. Check the dataset licence separately.
 
 - Inspect JSON or JSONL uses text `input` and `target`. Example for a local run is `{"input":"18 + 24","target":"42"}`.
 - promptfoo JSON accepts `{"tests":[{"vars":{"input":"7 * 9"},"assert":[{"type":"equals","value":"63"}]}]}`. One template and literal equals, contains and icontains assertions are supported. YAML, scripts, custom scorers and multi-turn tasks are outside this subset.
@@ -16,7 +16,7 @@ The importers target [promptfoo 0.110.0](https://www.npmjs.com/package/promptfoo
 
 ## Live room
 
-![Perkan's live room](docs/room-live.png)
+![X-RAY's live room](docs/room-live.png)
 
 [Open the room](https://sievert-eval.vercel.app/room/room.html): a live score, bottlenecks and staff to look into. It connects to a campus by API or MCP, on this computer, over Cloudflare or over Tailscale, and it can only read. In tests on 30 simulated universities it found 177 of 180 planted weak staff by week 8 and wrongly named one person.
 

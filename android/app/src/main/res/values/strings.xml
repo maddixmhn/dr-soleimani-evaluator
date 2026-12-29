@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Perkan</string>
-    <string name="title_activity_main">Perkan</string>
+    <string name="app_name">X-RAY</string>
+    <string name="title_activity_main">X-RAY</string>
     <string name="package_name">org.faran.sievert</string>
     <string name="custom_url_scheme">org.faran.sievert</string>
 </resources>

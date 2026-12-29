@@ -1,4 +1,4 @@
-// Ways to reach a university. Each returns { name, view(), events() }. Read only: Perkan never sends a command.
+// Ways to reach a university. Each returns { name, view(), events() }. Read only: X-RAY never sends a command.
 const clean = url => { const u = new URL(url.trim()); if (!['http:', 'https:'].includes(u.protocol) || u.username || u.password) throw new Error('bad address'); if (u.protocol === 'http:' && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(u.hostname) && !/\.local$|^10\.|^192\.168\.|^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\./.test(u.hostname)) throw new Error('use https outside your own network'); return u.href.replace(/\/$/, ''); };
 function publicData(key, value) {
   if (/^(planted|weakstaff|answersheet|groundtruth|weakagents|isweak)$/i.test(key.replace(/[_-]/g, ''))) throw Error('Unexpected answer sheet')
@@ -17,7 +17,7 @@ export function mcp({ url, key }, fetcher) {
   let ready; const start = () => (ready ??= (async () => { await rpc('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'perkan', version: '1' } }); const { tools } = await rpc('tools/list', {}); if (!tools.some(t => t.name === 'university_overview')) throw new Error('this server has no university_overview tool'); })().catch(e => { ready = null; throw e; }));
   return { name: 'MCP', view: async () => { await start(); return tool('university_overview'); }, events: async after => { await start(); return tool('university_events', { after }); } };
 }
-/** The demonstration runs Faran's own published simulation in this page, at one day per second. */
+/** The demonstration runs FaranLMS's own published simulation in this page, at one day per second. */
 export async function demo(origin = 'https://faran-mu.vercel.app') {
   const { createUniversity } = await import(`${origin}/campus/sim.mjs`); let list = []; const u = createUniversity({ pressure: 2, seed: Math.floor(Math.random() * 1e6), onEvent: e => { if (list.length < 500) list.push(e); } });
   const timer = setInterval(() => { if (!u.advance(360)) clearInterval(timer); }, 250);

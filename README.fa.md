@@ -1,6 +1,6 @@
 [English](README.md)
 
-# Perkan — ارزیاب مستقل دانشگاه ایجنتیک فاران
+# <bdi dir="ltr">X-RAY</bdi> — ارزیاب مستقل دانشگاه ایجنتیک FaranLMS
 
 ## اتاق کنترل
 
@@ -23,7 +23,7 @@ _پروژهٔ درسی «ارزیابی سامانه‌های کامپیوتری
 
 ## اتاق رصد زنده
 
-![اتاق رصد Perkan](docs/room-live.png)
+![اتاق رصد &#x2066;X-RAY&#x2069;](docs/room-live.png)
 
 [ورود به اتاق](https://sievert-eval.vercel.app/room/room.html): نمرهٔ زنده، گلوگاه‌ها و کارکنانی که باید بررسی شوند. با API یا MCP به کمپوس وصل می‌شود و فقط می‌خواند. در آزمون روی ۳۰ دانشگاه شبیه‌سازی‌شده، تا هفتهٔ ۸ از ۱۸۰ فرد ضعیف ۱۷۷ نفر را پیدا کرد و یک نفر را اشتباهی نام برد.
 
@@ -51,7 +51,7 @@ docker compose up -d --build --wait
 [پیش‌نیازها، پورت‌ها و راهنمای اجرای نمونه](docs/QUICKSTART-FA.md)
 
 
-داشبورد وب و PWA فارسی برای تحلیل فایل رویدادهای نسخه‌دارِ دانشگاه ایجنتیک فاران. ورودی می‌تواند fixture ساختگی یا خروجی پالایش‌شدهٔ اجرای واقعی Paperclip باشد. اتصال Paperclip از workflow دستی n8n می‌گذرد و فایل را اپراتور در همین مرورگر بارگذاری می‌کند؛ این سایت API مستقیم، LMS یا پایگاه دادهٔ عملیاتی ندارد و نمی‌تواند نقش/دسترسی ایجنت‌ها را تغییر دهد.
+داشبورد وب و PWA فارسی برای تحلیل فایل رویدادهای نسخه‌دارِ دانشگاه ایجنتیک FaranLMS. ورودی می‌تواند fixture ساختگی یا خروجی پالایش‌شدهٔ اجرای واقعی Paperclip باشد. اتصال Paperclip از workflow دستی n8n می‌گذرد و فایل را اپراتور در همین مرورگر بارگذاری می‌کند؛ این سایت API مستقیم، LMS یا پایگاه دادهٔ عملیاتی ندارد و نمی‌تواند نقش/دسترسی ایجنت‌ها را تغییر دهد.
 
 ## مشخصات پروژهٔ درسی
 
@@ -60,7 +60,7 @@ docker compose up -d --build --wait
 - **دانشجو:** محمد مهرانی
 - **مخزن:** [github.com/maddixmhn/sievert](https://github.com/maddixmhn/sievert)
 - **نسخهٔ نمایشی وب:** [sievert-eval.vercel.app](https://sievert-eval.vercel.app)
-- **سامانهٔ دانشگاه:** [فاران](https://github.com/maddixmhn/faran) · [نسخهٔ وب](https://faran-mu.vercel.app)
+- **سامانهٔ دانشگاه:** [FaranLMS](https://github.com/maddixmhn/faran) · [نسخهٔ وب](https://faran-mu.vercel.app)
 
 ## این برنامه چه می‌کند؟
 
@@ -93,13 +93,13 @@ Python 3 را نصب کنید، PowerShell را در پوشهٔ پروژه با�
 python -m http.server 8001
 ```
 
-سپس `http://localhost:8001` را باز کنید. برای ساخت گزارش نمونه، «نمایش دادهٔ نمونه» را بزنید. برای تحلیل رویداد فاران، فایل JSON پالایش‌شده را بارگذاری کنید. فیلترها را اعمال کنید و یکی از خروجی‌های JSON، CSV یا چاپ/PDF را انتخاب کنید.
+سپس `http://localhost:8001` را باز کنید. برای ساخت گزارش نمونه، «نمایش دادهٔ نمونه» را بزنید. برای تحلیل رویداد FaranLMS، فایل JSON پالایش‌شده را بارگذاری کنید. فیلترها را اعمال کنید و یکی از خروجی‌های JSON، CSV یا چاپ/PDF را انتخاب کنید.
 
 ### اتصال دستی به Paperclip محلی
 
-در Docker محلیِ دانشگاه، به `http://localhost:8001` بروید و «دریافت اجرای Paperclip» را بزنید. در n8n گراف `Faran → ارزیاب دکتر سلیمانی` را دستی اجرا کنید، خروجی node پایانی را به فایل JSON ذخیره و در همین صفحه بارگذاری کنید. این feed فقط run metadata را می‌خواند؛ prompt، شرح تسک، دیدگاه، provider trace، credential و دادهٔ دانشجو را صادر نمی‌کند. اگر feed خالی است، Paperclip هنوز اجرای عامل ثبت نکرده است. برای اجرای محلی این Docker profile و محدودیت‌هایش، [راهنمای اپراتوری فاران](https://github.com/maddixmhn/faran/blob/master/infra/workflow/README.md) را ببینید.
+در Docker محلیِ دانشگاه، به `http://localhost:8001` بروید و «دریافت اجرای Paperclip» را بزنید. در n8n گراف `FaranLMS → ارزیاب دکتر سلیمانی` را دستی اجرا کنید، خروجی node پایانی را به فایل JSON ذخیره و در همین صفحه بارگذاری کنید. این feed فقط run metadata را می‌خواند؛ prompt، شرح تسک، دیدگاه، provider trace، credential و دادهٔ دانشجو را صادر نمی‌کند. اگر feed خالی است، Paperclip هنوز اجرای عامل ثبت نکرده است. برای اجرای محلی این Docker profile و محدودیت‌هایش، [راهنمای اپراتوری FaranLMS](https://github.com/maddixmhn/faran/blob/master/infra/workflow/README.md) را ببینید.
 
-برای اجرای Docker از ریشهٔ مخزن فاران:
+برای اجرای Docker از ریشهٔ مخزن FaranLMS:
 
 ```powershell
 docker compose --env-file infra/workflow/.env -f infra/workflow/compose.yaml -f infra/workflow/compose.local.yaml --profile dashboards up -d --build faran-web evaluator-web

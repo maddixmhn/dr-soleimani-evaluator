@@ -1,8 +1,8 @@
 {
-  "name": "perkan",
-  "version": "0.2.0",
+  "name": "x-ray",
+  "version": "0.3.0",
   "private": false,
-  "description": "Perkan agent evaluator and Faran monitor",
+  "description": "X-RAY agent evaluator and FaranLMS monitor",
   "license": "MIT",
   "scripts": {
     "copy:web": "node copy-web.mjs",

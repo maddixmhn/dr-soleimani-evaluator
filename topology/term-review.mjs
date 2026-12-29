@@ -30,5 +30,5 @@ export function reviewTermWithdrawal({ written, requestAt, examsAt, council, dec
   if (decision >= exams) {
     return { code: 'late-decision', text: 'تصمیم شورا پس از شروع امتحانات یا هم‌زمان با آن ثبت شده است. تاریخ اثر تصمیم را از آموزش استعلام کنید.' };
   }
-  return { code: 'documented-approval', text: 'طبق دادهٔ واردشده، شرایط مستند و تأیید شورا موجود است. راهنمای فاران حذف را با احتساب در سنوات توصیف می‌کند.' };
+  return { code: 'documented-approval', text: 'طبق دادهٔ واردشده، شرایط مستند و تأیید شورا موجود است. راهنمای FaranLMS حذف را با احتساب در سنوات توصیف می‌کند.' };
 }

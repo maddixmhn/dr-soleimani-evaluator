@@ -1,6 +1,6 @@
 # راهنمای فارسی اجرای ارزیاب
 
-ارزیاب دکتر سلیمانی دفتر رخداد فاران را در مرورگر تحلیل می‌کند. برای آزمایش رابط به حساب دانشگاه یا API خارجی نیاز نیست.
+ارزیاب دکتر سلیمانی دفتر رخداد FaranLMS را در مرورگر تحلیل می‌کند. برای آزمایش رابط به حساب دانشگاه یا API خارجی نیاز نیست.
 
 ## اجرای مستقل
 
@@ -18,7 +18,7 @@ docker compose up -d --build --wait
 
 ## اجرای هر دو پروژه
 
-برای راه‌اندازی دانشگاه، ارزیاب، Moodle، Paperclip، n8n، worker و پایگاه‌های داده از اسکریپت مخزن فاران استفاده کن. اگر بستهٔ کامل بالا است، ارزیاب همان بسته از قبل در آدرس پیش‌فرض اجرا می‌شود. [راهنمای اجرای کامل فاران](https://github.com/maddixmhn/faran/blob/master/docs/QUICKSTART-FA.md)
+برای راه‌اندازی دانشگاه، ارزیاب، Moodle، Paperclip، n8n، worker و پایگاه‌های داده از اسکریپت مخزن FaranLMS استفاده کن. اگر بستهٔ کامل بالا است، ارزیاب همان بسته از قبل در آدرس پیش‌فرض اجرا می‌شود. [راهنمای اجرای کامل FaranLMS](https://github.com/maddixmhn/faran/blob/master/docs/QUICKSTART-FA.md)
 
 - [دانلود مقالهٔ ارزیابی کارایی](https://sievert-eval.vercel.app/docs/evaluation-article.pdf)
 - [خواندن مقاله در وب](https://sievert-eval.vercel.app/docs/article.html)
