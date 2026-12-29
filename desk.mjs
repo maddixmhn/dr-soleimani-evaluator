@@ -1,3 +1,4 @@
+import {hall,benches} from './hall.mjs'
 import {formats,examples,parse,runCase,agreement,compare,newer} from './run.mjs'
 const $=id=>document.getElementById(id)
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -19,19 +20,24 @@ const save=()=>{
   try{localStorage.perkanRuns=JSON.stringify(history)}
   catch{warning=t('Storage full. This report is temporary.','فضا کافی نیست. این گزارش موقت است.')}
 }
+const canvas=document.createElement('canvas'),scene=hall(canvas)
+canvas.setAttribute('aria-hidden','true')
+let single=false,index=0
 function summary(){
-  const today=history.filter(r=>new Date(r.time).toDateString()===new Date().toDateString())
-  const recent=history[0],needs=history.find(r=>r.rows.some(c=>!c.pass)&&history.find(x=>x.agent===r.agent&&x.id===r.id)===r)
-  const before=recent&&history.slice(1).find(r=>r.id===recent.id&&r.agent===recent.agent)
-  const drops=before?compare(recent.rows,before):[]
-  $('summary').innerHTML=`<div><div class="count">${num(today.length)}</div>
-  <p>${t('Runs today in saved history','اجراهای امروز در تاریخچهٔ ذخیره‌شده')}</p>
-  ${needs?`<button id="review">${t('Review','بررسی')} · ${esc(label(needs.agent))} · ${score(needs)} ${needs.demo?t('demo','نمونه'):''}</button>`:t('No failed cases awaiting review','مورد ردشده‌ای برای بررسی نیست')}</div>
-  <div>${recent?`<b>${esc(label(recent.agent))} · ${score(recent)} ${recent.demo?t('demo','نمونه'):''}</b>
-  <div class="track" aria-hidden="true">${recent.rows.map(c=>'<i class="'+(c.pass?'':'miss')+'"></i>').join('')}</div>
-  <p>${before?t('New failures','ردشده‌های تازه')+' · '+(drops.map(num).join('، ')||num(0)):t('No earlier run for this agent and set','برای این عامل و مجموعه اجرای قبلی وجود ندارد')}</p>`:
-  `<h2>${t('Start with a local run','با یک اجرای محلی شروع کنید')}</h2><p>${t('Run the calculator, then try the same cases with Add and subtract to see which answers change.','ماشین حساب را اجرا کنید. بعد همان موارد را با جمع و تفریق بسنجید تا پاسخ‌های متفاوت را ببینید.')}</p>`}</div>`
-  if(needs)$('review').onclick=()=>{if(!busy){active=needs;prior=0;$('past').value=String(history.indexOf(needs));report();$('report').scrollIntoView()}}
+  const list=benches(active,history)
+  if(active)$('status').textContent=label(active.agent)+' · '+t('Passed','قبول')+' · '+score(active)+(active.demo?t(' · demo',' · نمونه'):'')
+  $('stage').style.setProperty('--count',list.length||1)
+  $('stage').style.setProperty('--rows',Math.ceil(list.length/2)||1)
+  scene.show(list)
+  $('seats').innerHTML=list.map((r,i)=>{
+    const bad=r.rows.filter(c=>!c.pass).length
+    return `<button data-seat="${i}" class="${bad?'alarm':''}"><span>${esc(label(r.agent))} · ${bad?num(bad)+t(' failed',' ردشده'):t('All passed','همه قبول شدند')}${r.demo?t(' · demo',' · نمونه'):''}</span></button>`
+  }).join('')
+  document.querySelectorAll('[data-seat]').forEach((el,i)=>el.onclick=()=>{
+    active=list[i];prior=0;single=true;index=0
+    $('past').options[history.indexOf(active)].selected=true
+    report();$('results').showModal()
+  })
 }
 function report(){
   const r=active
@@ -40,17 +46,21 @@ function report(){
   const old=older[prior],a=agreement(r.rows)
   const demo=r.demo?t(' · demo',' · نمونه'):''
   const ruleName={equals:t('Equals','برابر با'),contains:t('Contains','شامل'),icontains:t('Contains, ignoring case','شامل، بدون توجه به بزرگی حروف')}
+  const controls=single?`<div class="line"><button id="prev" ${index?'':'disabled'}>${t('Previous','قبلی')}</button><b>${num(index+1)} / ${num(r.rows.length)}${demo}</b><button id="next" ${index+1<r.rows.length?'':'disabled'}>${t('Next','بعدی')}</button></div>`:''
   $('report').innerHTML=`<h2>${busy?t('Running','در حال اجرا'):t('Report','گزارش')} · ${esc(label(r.agent))}${demo}</h2>
   <p>${date(r.time)} · ${esc(r.source)} · ${esc(r.license)} · ${formats[r.format][0]}</p>
   <p>${t('Passed','قبول')} ${score(r)}${demo} · ${t('Cases completed','موارد انجام‌شده')} ${num(r.rows.length)} / ${num(r.total)}</p>
   ${older.length?`<label>${t('Compare with','مقایسه با')}<select id="prior">${older.map((h,i)=>option(i,date(h.time)+' · '+label(h.agent)+' · '+score(h)+demo,prior)).join('')}</select></label>`:''}
   ${old?`<p>${t('New failures by case','شمارهٔ موارد تازه ردشده')} · ${compare(r.rows,old).map(num).join('، ')||t('None','هیچ‌کدام')}</p>`:''}
   ${r.judge?`<p>${t('Judge','داور')} · ${esc(r.judge)} · ${t('Human agreement','توافق با انسان')} · ${a?num(a.hits)+' / '+num(a.n)+' · '+t('95% Wilson interval','بازهٔ ویلسون ۹۵٪')+' '+num(Math.round(a.low*100))+'% – '+num(Math.round(a.high*100))+'%'+demo:t('No paired marks','هنوز نمرهٔ مشترکی نیست')}</p>`:''}
-  ${r.rows.map((c,i)=>`<article><strong>${num(i+1)} · ${verdict(c.pass)}${demo}</strong>
+  ${controls}<table><thead><tr><th>${t('Case and rules','مورد و قواعد')}</th>${old?`<th>${t('Earlier run','اجرای قبلی')}</th>`:''}</tr></thead><tbody>
+  ${r.rows.map((c,i)=>single&&index!==i?'':`<tr><td><article><strong>${num(i+1)} · ${verdict(c.pass)}${demo}</strong>
   <p><bdi>${esc(c.input)}</bdi> → <bdi>${esc(c.output??t('Unsupported calculation','محاسبه پشتیبانی نمی‌شود'))}</bdi></p>
   ${c.rules.map((rule,j)=>`<div>${ruleName[rule.type]} «${esc(rule.value)}» · ${verdict(c.marks[j])}</div>`).join('')}
-  ${old?`<p>${t('Earlier','قبلی')} · ${verdict(old.rows[i].pass)} · ${esc(old.rows[i].output??'—')}</p>`:''}
-  ${r.judge?`<div class="line">${t('Judge','داور')} · ${verdict(c.judge)}<label>${t('Human','انسان')}<select data-row="${i}">${['','true','false'].map(v=>option(v,v?verdict(v==='true'):'—',String(c.human??''))).join('')}</select></label></div>`:''}</article>`).join('')}`
+  ${r.judge?`<div class="line">${t('Judge','داور')} · ${verdict(c.judge)}<label>${t('Human','انسان')}<select data-row="${i}">${['','true','false'].map(v=>option(v,v?verdict(v==='true'):'—',String(c.human??''))).join('')}</select></label></div>`:''}</article></td>${old?`<td class="shadow">${verdict(old.rows[i].pass)}<p><bdi>${esc(old.rows[i].output??'—')}</bdi></p></td>`:''}</tr>`).join('')}</tbody></table>`
+  if(single)for(const id of ['prev','next'])$(id).onclick=()=>{
+    index+=id==='prev'?-1:1;report();($(id).disabled?$(id==='prev'?'next':'prev'):$(id)).focus()
+  }
   if($('prior'))$('prior').onchange=e=>{prior=+e.target.value;report()}
   document.querySelectorAll('[data-row]').forEach(s=>s.onchange=()=>{
     r.rows[s.dataset.row].human=s.value===''?undefined:s.value==='true'
@@ -62,11 +72,15 @@ function draw(){
   document.documentElement.lang=fa?'fa':'en'
   document.documentElement.dir=fa?'rtl':'ltr'
   document.title='Perkan · '+t('Control room','اتاق کنترل')
-  $('desk').innerHTML=`<header><img src="icon.svg" alt="ARX"><strong>Perkan</strong>
-  <nav><a href="room/room.html">${t('Faran monitor','پایش فاران')}</a><a href="archive.html">${t('Course archive','بایگانی درس')}</a><a href="#install">${t('Install','نصب')}</a></nav>
+  $('desk').innerHTML=`<header><img src="icon.svg" alt="ARX"><strong>${t('Perkan','پرکان')}</strong>
+  <nav><a href="room/room.html">${t('Faran monitor','پایش فاران')}</a><a href="archive.html">${t('Course archive','بایگانی درس')}</a><button id="setup">${t('Install','نصب')}</button></nav>
   <button id="lang">${t('فارسی','English')}</button></header>
-  <h1>${t('Control room','اتاق کنترل')}</h1><div class="hero" id="summary"></div>
-  <section><h2>${t('New evaluation','ارزیابی تازه')}</h2>
+  <div class="line facts"><h1>${t('Testing hall','سالن آزمون')}</h1>
+  <span id="status" role="status">${t('No runs yet','هنوز اجرایی ثبت نشده')}</span></div>
+  <div id="stage"><div id="seats"></div></div>
+  <footer><button id="pause"></button><button id="launch">${t('New run','اجرای تازه')}</button>
+  ${active?`<button id="table">${t('Full table','جدول کامل')}</button>`:''}</footer>
+  <dialog id="drawer"><button class="close">${t('Close','بستن')}</button><h2>${t('New evaluation','ارزیابی تازه')}</h2>
   <form><div class="grid"><label>${t('Agent','عامل')}<select id="agent">${['full','basic','ollama'].map(v=>option(v,v==='ollama'?t('Local Ollama model','مدل محلی Ollama'):label(v),agent)).join('')}</select></label>
   <label>${t('Case set','مجموعهٔ آزمون')}<select id="set">${Object.keys(examples).map(k=>option(k,formats[k][0]+' · '+t('demo','نمونه'),selection)).join('')}${uploaded?option('reuse',uploaded.source,selection):''}${option('file',t('Import JSON or JSONL','ورود JSON یا JSONL'),selection)}</select></label></div>
   <label id="modelBox" hidden>${t('Installed model name','نام مدل نصب‌شده')}<input id="model" value="${esc(modelName)}"></label>
@@ -81,16 +95,29 @@ function draw(){
   <p>${t('Rules decide the mark. The judge receives each question, answer and rule on this device. Leave blank to skip.','قاعده نمره را تعیین می‌کند. داور روی همین دستگاه پرسش، پاسخ و قاعده را می‌گیرد. برای رد کردن این مرحله کادر را خالی بگذارید.')}</p></details>
   <p>${t('The last 20 reports stay in this browser. Use public cases only.','۲۰ گزارش آخر در همین مرورگر می‌ماند. فقط از آزمون‌های عمومی استفاده کنید.')}</p>
   <button class="start">${t('Start run','شروع اجرا')}</button></form>
-  <p role="status" id="notice"></p></section>
+  <p role="status" id="notice"></p></dialog><dialog id="results"><button class="close">${t('Close','بستن')}</button>
   ${history.length?`<label>${t('Saved runs','اجراهای ذخیره‌شده')}<select id="past">${history.map((r,i)=>option(i,date(r.time)+' · '+label(r.agent)+' · '+score(r)+(r.demo?t(' demo',' نمونه'):''),history.indexOf(active))).join('')}</select></label>`:''}
-  <div id="report"></div>
+  <div id="report"></div></dialog><dialog id="tools"><button class="close">${t('Close','بستن')}</button>
   <section id="install"><h2>${t('Install Perkan','نصب پرکان')}</h2>
   <p>${t('Choose a system. Copy each command into a terminal with Git and Docker Compose. Run from the same parent folder. Remove deletes the containers and local image.','سیستم را انتخاب کنید. هر دستور را در پایانه با گیت و داکر کامپوز از یک پوشه اجرا کنید. حذف، کانتینرها و تصویر محلی را پاک می‌کند.')}</p>
   <div class="line">${['macOS','Windows','Linux'].map(os=>'<button data-os>'+os+'</button>').join('')}</div><div id="commands"></div></section>
-  <section>Android · 1.6.0 <button id="update">${t('Check for updates','بررسی به‌روزرسانی')}</button><p role="status" id="release"></p></section>`
-  summary();report()
+  <section>Android · 1.6.0 <button id="update">${t('Check for updates','بررسی به‌روزرسانی')}</button><p role="status" id="release"></p></section></dialog>`
+  $('stage').prepend(canvas)
+  summary()
+  document.querySelectorAll('.close').forEach(el=>el.onclick=()=>el.closest('dialog').close())
+  $('launch').onclick=()=>$('drawer').showModal()
+  $('setup').onclick=()=>$('tools').showModal()
+  $('results').onclose=()=>{
+    if(!busy&&active){
+      summary()
+      $('past').options[history.indexOf(active)].selected=true
+    }
+  }
+  if($('table'))$('table').onclick=()=>{single=false;report();$('results').showModal()}
+  const motion=()=>$('pause').textContent=scene.paused?t('Resume','ادامه'):t('Pause','مکث')
+  motion();$('pause').onclick=()=>{scene.toggle();motion()}
   $('lang').onclick=()=>{fa=!fa;try{localStorage.lang=fa?'fa':'en'}catch{}draw()}
-  if($('past'))$('past').onchange=e=>{active=history[e.target.value];prior=0;report()}
+  if($('past'))$('past').onchange=e=>{active=history[e.target.value];index=prior=0;report()}
   $('agent').onchange=()=>{agent=$('agent').value;$('modelBox').hidden=agent!=='ollama';$('model').required=agent==='ollama'}
   $('set').onchange=()=>{selection=$('set').value;$('upload').hidden=selection!=='file'
     for(const id of ['file','source','license'])$(id).required=selection==='file'}
@@ -117,11 +144,19 @@ async function start(e){
     if(!source||!license||!name||agent==='ollama'&&['basic','full'].includes(name))throw Error()
     active={time:Date.now(),id:JSON.stringify([format,cases,demo]),agent:name,judge:judge.trim(),source,license,format,demo,total:cases.length,rows:[]}
     prior=0
+    $('drawer').close()
+    $('setup').disabled=true
+    $('launch').disabled=true
+    if($('table'))$('table').disabled=true
+    $('seats').innerHTML=''
+    $('stage').style.setProperty('--count',1)
+    $('stage').style.setProperty('--rows',1)
+    scene.show([active],true)
     for(const item of cases){
-      $('notice').textContent=t('Running case ','اجرای مورد ')+num(active.rows.length+1)+' / '+num(cases.length)
+      $('status').textContent=label(name)+(demo?t(' · demo',' · نمونه'):'')+' · '+t('Running case ','اجرای مورد ')+num(active.rows.length+1)+' / '+num(cases.length)
       active.rows.push(await runCase(item,name,active.judge))
-      report()
-      await new Promise(resolve=>setTimeout(resolve,240))
+      scene.refresh()
+      await new Promise(resolve=>setTimeout(resolve,scene.paused?0:680))
     }
     history=[active,...history].slice(0,20);save()
     if(!demo){uploaded={format,cases,source,license};selection='reuse'}
@@ -129,8 +164,16 @@ async function start(e){
     warning=active===previous?t('Check the file, case format and required fields.','پرونده، قالب و کادرهای الزامی را بررسی کنید.'):t('Model unavailable. Check Ollama and browser access. Run discarded.','مدل در دسترس نیست. دسترسی مرورگر به Ollama را بررسی کنید. اجرا ذخیره نشد.')
     active=previous;prior=previousPrior
   }finally{
-    busy=false;draw();$('notice').textContent=warning||t('Run complete','اجرا تمام شد')
-    if(active!==previous)$('report').scrollIntoView()
+    busy=false
+    if(active===previous){
+      document.querySelectorAll('form button,form input,form select,#lang,#past,#launch,#table,#setup').forEach(el=>el.disabled=false)
+      summary()
+      $('notice').textContent=$('status').textContent=warning
+      if(!$('drawer').open)$('drawer').showModal()
+    }else{
+      draw()
+      if(warning)$('status').textContent=warning
+    }
   }
 }
 function install(button){

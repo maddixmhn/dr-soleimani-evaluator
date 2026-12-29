@@ -25,3 +25,5 @@
 !topology/**
 !room/
 !room/**
+
+!hall.mjs

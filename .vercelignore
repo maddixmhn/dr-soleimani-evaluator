@@ -70,3 +70,5 @@ semester/*
 !desk.css
 !desk.mjs
 !run.mjs
+
+!hall.mjs
