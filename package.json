@@ -1,8 +1,8 @@
 {
-  "name": "sievert",
+  "name": "perkan",
   "version": "0.2.0",
   "private": false,
-  "description": "Mock-only independent evaluator for the Faran agentic university",
+  "description": "Perkan agent evaluator and Faran monitor",
   "license": "MIT",
   "scripts": {
     "copy:web": "node copy-web.mjs",

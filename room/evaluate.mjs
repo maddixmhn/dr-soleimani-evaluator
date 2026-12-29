@@ -1,4 +1,4 @@
-// What Sievert concludes from a university overview. Pure and small: numbers in, findings out, each with its evidence.
+// What Perkan concludes from a university overview. Pure and small: numbers in, findings out, each with its evidence.
 // It only uses what a monitor key can see, so it never knows which staff were made weak on purpose.
 const median = l => { const s = [...l].sort((a, b) => a - b), m = s.length >> 1; return s.length ? (s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2) : null; };
 export const RULES = { least: 20, z: 4, slow: 1.6, slips: 2.5, chance: 1e-5, spread: 0.36, load: 0.85, late: 0.2 };

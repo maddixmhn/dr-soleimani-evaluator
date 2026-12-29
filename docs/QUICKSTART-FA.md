@@ -7,8 +7,8 @@
 Docker و Compose را آماده کن و این دستورات را اجرا کن:
 
 ```bash
-git clone https://github.com/maddixmhn/sievert.git
-cd dr-soleimani-evaluator
+git clone https://github.com/maddixmhn/sievert.git perkan
+cd perkan
 docker compose up -d --build --wait
 ```
 

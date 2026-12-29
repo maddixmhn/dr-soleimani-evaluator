@@ -65,3 +65,8 @@ semester/*
 !api/reviews.js
 !package.json
 !package-lock.json
+
+!archive.html
+!desk.css
+!desk.mjs
+!run.mjs

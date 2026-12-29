@@ -1,15 +1,22 @@
-# Sievert
+# Perkan
 
-**Sievert** — an independent evaluator for agentic systems. Course project for Dr Soleimani’s *Evaluation of Computer Systems*. It measures the [Faran](https://github.com/maddixmhn/faran) agentic university: its agents, events and performance.
+**Perkan** — an independent evaluator for agentic systems. Course project for Dr Soleimani’s *Evaluation of Computer Systems*. It measures the [Faran](https://github.com/maddixmhn/faran) agentic university: its agents, events and performance.
 
 [فارسی](README.fa.md) · [Live demo](https://sievert-eval.vercel.app) · [Presentation](https://sievert-eval.vercel.app/docs/presentation.html) · [Article, PDF](https://sievert-eval.vercel.app/docs/evaluation-article.pdf) · [Android app](https://github.com/maddixmhn/sievert/releases)
 
-A Persian web dashboard that reads a file of agent events from the [Faran](https://github.com/maddixmhn/faran) virtual university and measures how the agents did. It is a course project. Everything is computed in the browser: no event leaves the device, and no language model is used.
+## Control room
 
+Start a calculator run, then switch to Add and subtract. Compare the failed cases with the first report. The browser keeps up to 20 reports locally, including prompts and answers. Use public data. The previous home page is in [Course archive](archive.html).
+
+The importers target [promptfoo 0.110.0](https://www.npmjs.com/package/promptfoo/v/0.110.0) and [Inspect AI 0.3.100](https://pypi.org/project/inspect-ai/0.3.100/) file formats. Both projects use MIT. Perkan reads data directly without executing either framework. Check the dataset licence separately.
+
+- Inspect JSON or JSONL uses text `input` and `target`. Example for a local run is `{"input":"18 + 24","target":"42"}`.
+- promptfoo JSON accepts `{"tests":[{"vars":{"input":"7 * 9"},"assert":[{"type":"equals","value":"63"}]}]}`. One template and literal equals, contains and icontains assertions are supported. YAML, scripts, custom scorers and multi-turn tasks are outside this subset.
+- Local calculators accept two signed integers of up to eight digits. For natural language, choose an installed Ollama model. Browser access to the local Ollama endpoint must be allowed. The optional judge sees the prompt, output and rules. Rule failures stand even if the judge disagrees. Human marks are manual. The 95% Wilson interval uses only paired decisions and cannot correct for selection bias.
 
 ## Live room
 
-![Sievert's live room](docs/room-live.png)
+![Perkan's live room](docs/room-live.png)
 
 [Open the room](https://sievert-eval.vercel.app/room/room.html): a live score, bottlenecks and staff to look into. It connects to a campus by API or MCP, on this computer, over Cloudflare or over Tailscale, and it can only read. In tests on 30 simulated universities it found 177 of 180 planted weak staff by week 8 and wrongly named one person.
 
@@ -42,7 +49,7 @@ or with Docker:
 docker compose up -d --build --wait
 ```
 
-Press the sample data button, or load a JSON file. The Docker guide is [in Persian](docs/QUICKSTART-FA.md).
+Choose a case set and press Start run. For event files, open the dashboard from the course archive. The Docker guide is [in Persian](docs/QUICKSTART-FA.md).
 
 ## Input
 

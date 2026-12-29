@@ -7,6 +7,11 @@ on:
       - .github/workflows/android.yml
       - android/**
       - android-documents.js
+      - index.html
+      - archive.html
+      - desk.*
+      - run.mjs
+      - icon.svg
       - app.js
       - room/**
       - lab/**
@@ -42,6 +47,6 @@ jobs:
         run: bash gradlew --no-daemon --console=plain assembleRelease
       - uses: actions/upload-artifact@v4
         with:
-          name: sievert-unsigned
+          name: perkan-unsigned
           path: android/app/build/outputs/apk/release/app-release-unsigned.apk
           if-no-files-found: error

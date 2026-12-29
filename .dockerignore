@@ -12,3 +12,16 @@
 !docs/**
 !semester/
 !semester/events.json
+
+!archive.html
+!desk.css
+!desk.mjs
+!run.mjs
+!studio.css
+!studio.js
+!lab/
+!lab/**
+!topology/
+!topology/**
+!room/
+!room/**

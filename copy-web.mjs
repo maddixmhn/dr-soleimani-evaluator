@@ -2,7 +2,7 @@ import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 const web = new URL('./www/', import.meta.url);
 await rm(web, { recursive: true, force: true });
 await mkdir(web, { recursive: true });
-const files = ['index.html', 'login.html', 'dashboard.html', 'style.css', 'app.js', 'core.mjs', 'semester/events.json', 'studio.css', 'studio.js', 'sw.js', 'manifest.webmanifest', 'icon.svg'];
+const files = ['archive.html','desk.mjs','run.mjs','desk.css','index.html', 'login.html', 'dashboard.html', 'style.css', 'app.js', 'core.mjs', 'semester/events.json', 'studio.css', 'studio.js', 'sw.js', 'manifest.webmanifest', 'icon.svg'];
 files.push('room/room.html', 'room/room.css', 'room/room.mjs', 'room/evaluate.mjs', 'room/connect.mjs');
 files.push(
   'lab/index.html',
