@@ -18,7 +18,7 @@ export function mcp({ url, key }, fetcher) {
   return { name: 'MCP', view: async () => { await start(); return tool('university_overview'); }, events: async after => { await start(); return tool('university_events', { after }); } };
 }
 /** The demonstration runs FaranLMS's own published simulation in this page, at one day per second. */
-export async function demo(origin = 'https://faran-mu.vercel.app') {
+export async function demo(origin = 'https://faranlms.vercel.app') {
   const { createUniversity } = await import(`${origin}/campus/sim.mjs`); let list = []; const u = createUniversity({ pressure: 2, seed: Math.floor(Math.random() * 1e6), onEvent: e => { if (list.length < 500) list.push(e); } });
   const timer = setInterval(() => { if (!u.advance(360)) clearInterval(timer); }, 250);
   return { name: 'demo', view: async () => JSON.parse(JSON.stringify(u.overview()), publicData), events: async () => list.splice(0), stop: () => clearInterval(timer) };

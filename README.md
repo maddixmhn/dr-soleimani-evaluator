@@ -1,8 +1,8 @@
 # X-RAY
 
-**X-RAY** — an independent evaluator for agentic systems. Course project for Dr Soleimani’s *Evaluation of Computer Systems*. It measures the [FaranLMS](https://github.com/maddixmhn/faran) agentic university: its agents, events and performance.
+**X-RAY** — an independent evaluator for agentic systems. Course project for Dr Soleimani’s *Evaluation of Computer Systems*. It measures the [FaranLMS](https://github.com/maddixmhn/faranlms) agentic university: its agents, events and performance.
 
-[فارسی](README.fa.md) · [Live demo](https://sievert-eval.vercel.app) · [Presentation](https://sievert-eval.vercel.app/docs/presentation.html) · [Article, PDF](https://sievert-eval.vercel.app/docs/evaluation-article.pdf) · [Android app](https://github.com/maddixmhn/sievert/releases)
+[فارسی](README.fa.md) · [Live demo](https://x-ray-eval.vercel.app) · [Presentation](https://x-ray-eval.vercel.app/docs/presentation.html) · [Article, PDF](https://x-ray-eval.vercel.app/docs/evaluation-article.pdf) · [Android app](https://github.com/maddixmhn/x-ray/releases)
 
 ## Control room
 
@@ -18,7 +18,7 @@ The importers target [promptfoo 0.110.0](https://www.npmjs.com/package/promptfoo
 
 ![X-RAY's live room](docs/room-live.png)
 
-[Open the room](https://sievert-eval.vercel.app/room/room.html): a live score, bottlenecks and staff to look into. It connects to a campus by API or MCP, on this computer, over Cloudflare or over Tailscale, and it can only read. In tests on 30 simulated universities it found 177 of 180 planted weak staff by week 8 and wrongly named one person.
+[Open the room](https://x-ray-eval.vercel.app/room/room.html): a live score, bottlenecks and staff to look into. It connects to a campus by API or MCP, on this computer, over Cloudflare or over Tailscale, and it can only read. In tests on 30 simulated universities it found 177 of 180 planted weak staff by week 8 and wrongly named one person.
 
 ## What it measures
 
@@ -75,7 +75,7 @@ An array of events, or an object with `contract` and `events`. Up to 50,000 even
 
 ## Android
 
-The signed APK and its SHA-256 are in [Releases](https://github.com/maddixmhn/sievert/releases). It needs Android 7.0 or newer. To build an unsigned one you need Node.js 22, JDK 21 and Android SDK 36:
+The signed APK and its SHA-256 are in [Releases](https://github.com/maddixmhn/x-ray/releases). It needs Android 7.0 or newer. To build an unsigned one you need Node.js 22, JDK 21 and Android SDK 36:
 
 ```bash
 npm ci

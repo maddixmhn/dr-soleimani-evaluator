@@ -2,6 +2,9 @@
 !index.html
 !dashboard.html
 !login.html
+!gate.js
+!library/
+!library/**
 !app.js
 !core.mjs
 !style.css

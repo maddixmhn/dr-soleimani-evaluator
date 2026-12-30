@@ -50,7 +50,7 @@ $('save').onclick = () => { if (!result) return; const a = el('a', { href: URL.c
 $('print').onclick = () => print(); $('lang').onclick = () => { en = !en; try { localStorage.setItem('lang', loc()); } catch {} words(); };
 
 for (let i = 1; i <= 5; i++) document.querySelector('.stars').append(el('label', {}, el('input', { type: 'radio', name: 'score', value: i, required: true }), ''+i));
-const REVIEWS = `${location.origin === 'https://localhost' ? 'https://sievert-eval.vercel.app' : ''}/api/reviews`; // the Android app runs on https://localhost, without a server
+const REVIEWS = `${location.origin === 'https://localhost' ? 'https://x-ray-eval.vercel.app' : ''}/api/reviews`; // the Android app runs on https://localhost, without a server
 async function reviews() {
   try { const r = await fetch(REVIEWS); if (!r.ok) throw 0; const j = await r.json();
     $('reviews').replaceChildren(...j.projects.map(p => el('div', { className: 'pair' }, p.id === 'faran' ? 'FaranLMS' : 'X-RAY', el('b', { className: 'num', textContent: p.count ? `${n(p.average, 1)} / ${n(5)} · ${n(p.count)} ${en ? 'reviews' : 'نظر'}` : (en ? 'No reviews yet' : 'هنوز نظری ثبت نشده') }))), ...j.reviews.map(v => el('p', {}, el('b', { textContent: `${v.name}${v.role ? `، ${v.role}` : ''}: ` }), v.text)));
