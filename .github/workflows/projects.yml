@@ -1,0 +1,53 @@
+name: Project measurements
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Any project: public clone address ending in .git, or an https page you control'
+        required: false
+  push:
+    branches: [main]
+    paths: ['measure/**', 'docs/projects/**', 'tests/measure.test.mjs', '.github/workflows/projects.yml']
+  schedule:
+    - cron: '14 4 * * 1'
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.16.0
+      - run: |
+          docker pull node:22.16.0-bookworm-slim
+          echo "XRAY_IMAGE=$(docker inspect --format '{{index .RepoDigests 0}}' node:22.16.0-bookworm-slim)" >> "$GITHUB_ENV"
+          echo "XRAY_GIT_SHA=$(sha256sum /usr/bin/git | cut -d' ' -f1)" >> "$GITHUB_ENV"
+      - run: |
+          export GIT_AUTHOR_NAME=fixture GIT_COMMITTER_NAME=fixture
+          export GIT_AUTHOR_EMAIL='' GIT_COMMITTER_EMAIL=''
+          node --test tests/measure.test.mjs
+      - if: inputs.target != ''
+        env:
+          TARGET: ${{ inputs.target }}
+        run: |
+          mkdir -p results/target
+          (cd results/target && node ../../measure/xray.mjs "$TARGET")
+      - run: |
+          mkdir -p results/{faran,sievert}
+          (cd results/faran && node ../../measure/xray.mjs https://github.com/maddixmhn/faran.git)
+          (cd results/sievert && node ../../measure/xray.mjs ../..)
+          node -e "for(const p of ['faran','sievert'])if(!require('./results/'+p+'/report.json').raw.revision)process.exit(1)"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: projects
+          path: |
+            results/target/report.*
+            results/faran/report.*
+            results/sievert/report.*

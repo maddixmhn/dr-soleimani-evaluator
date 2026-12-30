@@ -91,3 +91,9 @@ Computer systems performance evaluation, presented to Dr Ali Soleimani. Student:
 ## Licence
 
 [MIT](LICENSE)
+
+## Projects
+
+Run `node measure/xray.mjs .` from the repository root with no existing report files. Open report.html offline or use [Projects](docs/projects/index.html) to compare JSON files. Without a computer: Actions, Project measurements, Run workflow, give the address of any public project, and download the report. See [tool coverage and limits](measure/TOOLS.md).
+
+برای سنجش پوشه، دستور بالا را در ریشهٔ پروژه اجرا کنید. گزارش HTML را بدون اینترنت باز کنید یا در [پروژه‌ها](docs/projects/index.html) دو گزارش JSON را مقایسه کنید. آزمون بار فقط روی همین دستگاه اجرا می‌شود. بدون نصب هم می‌شود: در بخش Actions، برنامهٔ Project measurements را اجرا کنید، نشانی هر پروژهٔ عمومی را بدهید و گزارش را بگیرید.

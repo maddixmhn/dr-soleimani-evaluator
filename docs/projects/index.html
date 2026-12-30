@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X-RAY · Projects</title>
+<style>
+*{box-sizing:border-box;scrollbar-width:none}body{background:#101010;color:white;font:17px/1.6 system-ui;margin:5vw auto;padding:0 5vw;max-width:980px;overflow-wrap:anywhere}
+header,section{display:flex;align-items:center;justify-content:space-between;gap:1em;border-bottom:1px solid #666;padding:1em 0}
+h1{font-size:clamp(44px,9vw,90px);margin:.2em 0;letter-spacing:-.04em}
+[dir=rtl] h1{letter-spacing:normal}button,select,input{font:inherit;max-width:100%;background:white;color:black;padding:.4em;border:0;margin:.3em 0}
+a{color:inherit}pre{white-space:pre-wrap;font-size:13px}article{margin-top:2em}section span{text-align:end}small{color:#ccc}
+@page{size:A4;margin:15mm}@media print{body{background:white;color:black;padding:0;font-size:11pt}small{color:black}nav,button,details{display:none}details>*{display:block}section{break-inside:avoid}}
+</style>
+<header><b dir="ltr">ARX / X-RAY</b><button id="language">فارسی</button></header>
+<h1></h1><nav><label id="open"></label> <input id="files" type="file" multiple accept=".json"><p role="status"></p><div id="selectors"></div></nav>
+<main></main>
+<script src="examples.js"></script><script>
+function compare(a,b){
+ if(!a?.grade||!b?.grade||a.method!==b.method)return 'unknown'
+ return b.interval[1]<a.interval[0]?'better':b.interval[0]>a.interval[1]?'worse':'overlap'
+}
+const reports=[/*reports*/],embedded=reports.length
+let fa=false,first=0,second=-1,invalid=false
+const $=s=>document.querySelector(s),t=(a,b)=>fa?b:a
+function add(parent,tag,text){
+ const el=document.createElement(tag);el.textContent=text;parent.append(el);return el
+}
+function valid(r){
+ return r?.schema==='xray/1'&&typeof r.date==='string'&&r.rows&&r.raw&&
+ Object.values(r.rows).every(x=>Number.isFinite(x?.value)&&typeof x.method==='string'&&Array.isArray(x.interval)&&x.interval.length===2&&x.interval.every(Number.isFinite)&&x.interval[0]<=x.value&&x.value<=x.interval[1]&&[null,'A','B','C'].includes(x.grade))
+}
+function render(){
+ const root=document.documentElement
+ root.lang=fa?'fa':'en';root.dir=fa?'rtl':'ltr'
+ $('#language').textContent=t('فارسی','English')
+ $('h1').textContent=t('Projects','پروژه‌ها')
+ $('#open').htmlFor='files';$('#open').textContent=t('Open local JSON','باز کردن گزارش محلی')
+ $('[role=status]').textContent=invalid?t('Invalid report','گزارش نامعتبر'):''
+ const controls=$('#selectors'),main=$('main')
+ controls.replaceChildren();main.replaceChildren()
+ if(!reports.length)return
+ if(embedded&&reports.length===1)controls.hidden=true;else controls.hidden=false
+ const labels={speed:t('Speed · test ms','سرعت · میلی‌ثانیه آزمون'),load:t('Load · HEAD ms','بار · میلی‌ثانیه پاسخ'),faults:t('Failed runs','اجراهای ناموفق'),security:t('Packages with a known vulnerability','بسته‌ها با آسیب‌پذیری شناخته‌شده'),upkeep:t('Days since commit','روز از آخرین تغییر')}
+ for(const i of [0,1]){
+  const label=add(controls,'label',i?t(' Compare with ',' مقایسه با '):t('Report ','گزارش '))
+  const select=add(label,'select','')
+  if(i)select.add(new Option('—','-1'))
+  reports.forEach((r,j)=>select.add(new Option((r.name||'')+' '+r.date,j)))
+  select.value=i?second:first
+  select.onchange=()=>{if(i)second=+select.value;else first=+select.value;render()}
+ }
+ for(const [n,r] of [reports[first],reports[second]].entries()){
+  if(!r)continue
+  const block=add(main,'article','')
+  add(block,'b', (r.name||'X-RAY')+' · '+r.date)
+  for(const [key,title] of Object.entries(labels)){
+   const x=r.rows[key],a=reports[first].rows[key]
+   const line=add(block,'section','')
+   add(line,'strong',title)
+   const out=add(line,'span','')
+   const fmt=v=>v.toLocaleString(root.lang,{maximumSignificantDigits:5})
+   const value=x?fmt(x.value)+(x.runs?' ['+x.interval.map(fmt).join(' – ')+'] CV '+fmt(x.cv):'')+' · '+(x.grade||(x.inconsistent?t('Inconsistent','ناسازگار'):t('Too noisy','نوسان زیاد'))):t('Not measured','اندازه‌گیری نشد')
+   add(out,'a',value).href='#raw'+n
+   const result=compare(a,x)
+   if(n&&result!=='unknown'){
+    add(line,'small',result==='better'?t('Better','بهتر'):result==='worse'?t('Worse','بدتر'):t('No provable difference','تفاوت اثبات نشد'))
+   }
+  }
+  add(block,'p',t('Median [95% interval]. Security compares the lock files with the advisory database of GitHub; it does not read the code itself.','میانه [بازه اطمینان ۹۵٪]. بررسی امنیت، فایل‌های قفل را با پایگاه هشدارهای GitHub می‌سنجد و خود کد را نمی‌خواند.'))
+  if(r.raw.singleMs!=null)add(block,'a',t('Single HEAD request · ','یک درخواست HEAD · ')+r.raw.singleMs+' ms').href='#raw'+n
+  if(r.raw.commits30!=null)add(block,'a',t('Commits in 30 days · ','تغییرها در ۳۰ روز · ')+r.raw.commits30).href='#raw'+n
+  if(Array.isArray(r.raw.steps)){
+   for(const step of r.raw.steps){
+    if(!step||![step.rate,step.throughput,step.clientUtilization,step.little,step.value].every(Number.isFinite))continue
+    const link=add(block,'a',t('Target/s · observed/s · median ms · client busy fraction · Little L','هدف در ثانیه · نرخ واقعی · میانه زمان به میلی‌ثانیه · سهم اشغال کارخواه · قانون لیتل')+' — '+[step.rate,step.throughput,step.value,step.clientUtilization,step.little].map(x=>x.toPrecision(3)).join(' / ')+(step.inconsistent?t(' · check failed',' · ناسازگار'):''))
+    link.href='#raw'+n
+    add(block,'br','')
+   }
+   add(block,'a',r.raw.knee?t('Request path saturates near ','اشباع مسیر درخواست نزدیک به ')+r.raw.knee+t(' requests/s. Throughput flattens as latency rises.',' درخواست در ثانیه. زمان پاسخ بالا رفت ولی نرخ پاسخ رشد کمی داشت.'):t('No knee established.','نقطه اشباع مشخص نشد.')).href='#raw'+n
+  }
+  const actions={security:t('Update the vulnerable packages','به‌روزرسانی بسته‌های آسیب‌پذیر'),faults:t('Investigate test failures','بررسی علت شکست آزمون'),speed:t('Profile the test command','بررسی زمان اجرای آزمون'),load:t('Trace slow requests','بررسی درخواست‌های کند'),upkeep:t('Review maintenance needs','بررسی نیاز به نگهداری')}
+  const seen=Object.keys(labels).filter(k=>r.rows[k]?.grade),by=g=>seen.filter(k=>r.rows[k].grade===g).map(k=>labels[k].split(' · ')[0]),missing=Object.keys(labels).filter(k=>!r.rows[k]?.grade).map(k=>labels[k].split(' · ')[0]),sep=t(', ','، ')
+  add(block,'h2',t('Conclusion','نتیجه'))
+  add(block,'p',[by('A').length&&t('Good: ','خوب: ')+by('A').join(sep),by('B').length&&t('Acceptable: ','قابل قبول: ')+by('B').join(sep),by('C').length&&t('Weak: ','ضعیف: ')+by('C').join(sep),missing.length&&t('Unknown, because it was not measured: ','نامعلوم، چون اندازه‌گیری نشد: ')+missing.join(sep)].filter(Boolean).join('. ')+'.')
+  if(Array.isArray(r.raw.advisories))for(const v of r.raw.advisories.slice(0,20))if(v&&Array.isArray(v.ids)){add(block,'span',`${v.package} ${v.version} · ${v.severity||''} · ${v.ids.slice(0,3).join(', ')}`).dir='ltr';add(block,'br','')}
+  const todo=(Array.isArray(r.limits?.gain)?r.limits.gain:[]).filter(k=>['B','C'].includes(r.rows[k]?.grade)).map(k=>actions[k])
+  if(todo.length)add(block,'p',t('Priority · ','اولویت · ')+todo.join(t(' → ',' ← ')))
+  const d=add(block,'details','');d.id='raw'+n
+  add(d,'summary',t('Commands and raw data','دستورها و داده‌های خام'))
+  add(d,'pre',JSON.stringify(r,null,2)).dir='ltr'
+  block.querySelectorAll('a').forEach(a=>a.onclick=()=>d.open=true)
+ }
+}
+$('#language').onclick=()=>{fa=!fa;render()}
+$('#files').onchange=async e=>{
+ invalid=false
+ for(const f of e.target.files)try{
+  if(f.size>2000000)throw Error()
+  const r=JSON.parse(await f.text());if(!valid(r))throw Error()
+  r.name=t('Local','محلی');first=reports.push(r)-1;second=-1
+ }catch{invalid=true}
+ e.target.value='';render()
+}
+if(!embedded && typeof examples!=='undefined')reports.push(...examples)
+render()
+</script></html>

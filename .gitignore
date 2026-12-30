@@ -10,3 +10,5 @@ android/build/
 .vercel
 
 /pages-dist/
+
+/.proof/
