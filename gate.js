@@ -8,6 +8,8 @@
     else write(sessionStorage) // a new tab: the older dashboard looks there
     return
   }
+  // On a phone the keyboard would open at once and push the page under the clock.
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) form.username.focus()
   let fa = false
   try { fa = localStorage.lang === 'fa' || location.hash.endsWith('?fa') } catch {}
   const show = () => {
