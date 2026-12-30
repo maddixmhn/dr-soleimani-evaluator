@@ -9,9 +9,9 @@
   "imageAlt": "نمای بایگانی‌شدهٔ تحلیل رد ثبت‌نام در آزمایشگاه",
   "preview": "/lab/index.html",
   "previewLabel": "باز کردن آزمایشگاه داده",
-  "peer": "https://faran-mu.vercel.app",
+  "peer": "https://faranlms.vercel.app",
   "peerName": "دانشگاه دیجیتال FaranLMS",
-  "github": "https://github.com/maddixmhn/sievert",
+  "github": "https://github.com/maddixmhn/x-ray",
   "nav": [
     [
       "ابزارهای تحلیل",
@@ -90,13 +90,13 @@
     [
       "مقایسهٔ CLI و worker",
       "آمار اجراهای محلی و سنجهٔ مستقل صف Redis.",
-      "https://faran-mu.vercel.app/docs/seminar-results.json",
+      "https://faranlms.vercel.app/docs/seminar-results.json",
       "دادهٔ JSON"
     ],
     [
       "مؤسسه و محیط آزمایشی FaranLMS",
       "درگاه دانشگاه همراه و آزمایش گردش‌کار.",
-      "https://faran-mu.vercel.app/",
+      "https://faranlms.vercel.app/",
       "پروژهٔ همراه"
     ]
   ],
@@ -105,7 +105,7 @@
     [
       "برنامهٔ اندروید ارزیاب",
       "نسخهٔ ۱٫۵٫۰، نصب مستقیم روی Android ۷ و بالاتر.",
-      "https://github.com/maddixmhn/sievert/releases/download/android-v1.5.0/Sievert-1.5.0.apk",
+      "https://github.com/maddixmhn/x-ray/releases/download/android-v1.5.0/Sievert-1.5.0.apk",
       "APK"
     ],
     [

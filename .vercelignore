@@ -28,6 +28,9 @@ semester/*
 
 !dashboard.html
 !login.html
+!gate.js
+!library
+!library/**
 
 !docs/execution-evidence.png
 !docs/execution-evidence.json

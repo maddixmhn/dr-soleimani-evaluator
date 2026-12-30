@@ -1,12 +1,10 @@
-<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="icon.svg"><title>&#x2066;X-RAY&#x2069; · ورود مدیر | ارزیاب دکتر سلیمانی</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/studio.css"><body class="public-site studio-login studio-evaluator" style="--site-accent:#a488db"><nav><a href="/">ارزیاب دکتر سلیمانی</a><a href="/login.html">ورود به داشبورد ↗</a></nav><main><section class="public-login"><h1>ورود به داشبورد</h1><p>نسخهٔ نمایشی با داده‌های آزمایشی</p><aside class="review-note" aria-label="راهنمای بررسی پروژه"><h2>راهنمای استاد برای بررسی پروژه</h2><p>این پروژهٔ دانشگاهی، زمان انتظار و درستی تصمیم‌های آموزشی را با شواهد نیمسال آزمایشی FaranLMS بررسی می‌کند. این سامانه نمونهٔ آزمایشی پروژه است. نام‌ها و پرونده‌های دانشجویی ساختگی‌اند و ورود به داشبورد به سامانهٔ رسمی دانشگاه دسترسی نمی‌دهد.</p><p>برای ورود نمایشی، نام کاربری و رمز عبور هر دو <bdi><code>admin</code></bdi> هستند.</p></aside><form id="login"><label>نام کاربری<input name="username" required autocomplete="username" dir="ltr"></label><label>رمز عبور<input name="password" required type="password" autocomplete="current-password" dir="ltr"></label><button class="public-cta">ورود</button><p id="feedback" role="alert"></p></form></section><script>
-    document.getElementById('login').addEventListener('submit',event=>{
-      event.preventDefault();
-      const data=new FormData(event.currentTarget);
-      if(data.get('username')!=='admin'||data.get('password')!=='admin'){
-        document.getElementById('feedback').textContent='نام کاربری یا رمز عبور درست نیست.';
-        return;
-      }
-      sessionStorage.setItem('demo-admin','yes');
-      location.replace('/dashboard.html'+location.hash);
-    });
-    </script></main><footer><a href="https://faran-mu.vercel.app">پروژهٔ همراه ↗</a> · <a href="https://github.com/maddixmhn/sievert">گیت‌هاب پروژه ↗</a><div class="publisher-credit" dir="ltr" style="grid-column:1/-1;flex:1 0 100%;text-align:center;padding:.5rem .75rem;font-size:.875rem"><bdi lang="en" dir="ltr">Powered by</bdi> <a href="https://maddix.ir" rel="me" style="color:inherit;text-decoration:underline"><bdi dir="rtl">محمد مهرانی</bdi></a></div></footer></body></html>
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X-RAY · Login</title><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/library/library.css">
+<body class="dark"><header><strong>X-RAY</strong><button id="lang" data-fa="English">فارسی</button></header>
+<main><h1 data-fa="ورود به داشبورد">Dashboard login</h1>
+<p data-fa="ارزیاب دکتر سلیمانی برای هر پروژه.">Dr Soleymani's evaluator for any project.</p>
+<form id="login" data-home="/index.html"><label><span data-fa="نام کاربری">Username</span><input name="username" autocomplete="username" autocapitalize="none" required autofocus></label>
+<label><span data-fa="رمز عبور">Password</span><input name="password" type="password" autocomplete="current-password" required></label>
+<button class="start" data-fa="ورود">Log in</button><p id="feedback" role="alert"></p></form>
+</main><script src="/gate.js"></script></body></html>

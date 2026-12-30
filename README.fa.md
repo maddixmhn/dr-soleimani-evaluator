@@ -14,9 +14,9 @@ _پروژهٔ درسی «ارزیابی سامانه‌های کامپیوتری
 
 <div align="center">
 
-[**صفحهٔ ارائهٔ درس**](https://sievert-eval.vercel.app/docs/presentation.html) · [**دانلود جزوهٔ ارائه (PDF)**](https://sievert-eval.vercel.app/docs/evaluation-presentation.pdf)
+[**صفحهٔ ارائهٔ درس**](https://x-ray-eval.vercel.app/docs/presentation.html) · [**دانلود جزوهٔ ارائه (PDF)**](https://x-ray-eval.vercel.app/docs/evaluation-presentation.pdf)
 
-[**دانلود مقالهٔ ارزیابی (PDF)**](https://sievert-eval.vercel.app/docs/evaluation-article.pdf) · [**خواندن مقاله**](docs/article.html) · [**راهنمای فارسی Docker**](docs/QUICKSTART-FA.md)
+[**دانلود مقالهٔ ارزیابی (PDF)**](https://x-ray-eval.vercel.app/docs/evaluation-article.pdf) · [**خواندن مقاله**](docs/article.html) · [**راهنمای فارسی Docker**](docs/QUICKSTART-FA.md)
 
 </div>
 
@@ -25,11 +25,11 @@ _پروژهٔ درسی «ارزیابی سامانه‌های کامپیوتری
 
 ![اتاق رصد &#x2066;X-RAY&#x2069;](docs/room-live.png)
 
-[ورود به اتاق](https://sievert-eval.vercel.app/room/room.html): نمرهٔ زنده، گلوگاه‌ها و کارکنانی که باید بررسی شوند. با API یا MCP به کمپوس وصل می‌شود و فقط می‌خواند. در آزمون روی ۳۰ دانشگاه شبیه‌سازی‌شده، تا هفتهٔ ۸ از ۱۸۰ فرد ضعیف ۱۷۷ نفر را پیدا کرد و یک نفر را اشتباهی نام برد.
+[ورود به اتاق](https://x-ray-eval.vercel.app/room/room.html): نمرهٔ زنده، گلوگاه‌ها و کارکنانی که باید بررسی شوند. با API یا MCP به کمپوس وصل می‌شود و فقط می‌خواند. در آزمون روی ۳۰ دانشگاه شبیه‌سازی‌شده، تا هفتهٔ ۸ از ۱۸۰ فرد ضعیف ۱۷۷ نفر را پیدا کرد و یک نفر را اشتباهی نام برد.
 
 ## برنامهٔ Android
 
-فایل APK امضاشده به همراه SHA-256 در [GitHub Releases](https://github.com/maddixmhn/sievert/releases) قرار می‌گیرد. برای ساخت از کد، Node.js 22، JDK 21 و Android SDK 36 نیاز است. حداقل نسخهٔ نصب Android 7.0 است.
+فایل APK امضاشده به همراه SHA-256 در [GitHub Releases](https://github.com/maddixmhn/x-ray/releases) قرار می‌گیرد. برای ساخت از کد، Node.js 22، JDK 21 و Android SDK 36 نیاز است. حداقل نسخهٔ نصب Android 7.0 است.
 
 ```bash
 npm ci
@@ -58,9 +58,9 @@ docker compose up -d --build --wait
 - **درس:** ارزیابی کارایی سیستم‌های کامپیوتری
 - **استاد ارائه:** دکتر علی سلیمانی
 - **دانشجو:** محمد مهرانی
-- **مخزن:** [github.com/maddixmhn/sievert](https://github.com/maddixmhn/sievert)
-- **نسخهٔ نمایشی وب:** [sievert-eval.vercel.app](https://sievert-eval.vercel.app)
-- **سامانهٔ دانشگاه:** [FaranLMS](https://github.com/maddixmhn/faran) · [نسخهٔ وب](https://faran-mu.vercel.app)
+- **مخزن:** [github.com/maddixmhn/x-ray](https://github.com/maddixmhn/x-ray)
+- **نسخهٔ نمایشی وب:** [x-ray-eval.vercel.app](https://x-ray-eval.vercel.app)
+- **سامانهٔ دانشگاه:** [FaranLMS](https://github.com/maddixmhn/faranlms) · [نسخهٔ وب](https://faranlms.vercel.app)
 
 ## این برنامه چه می‌کند؟
 
@@ -97,7 +97,7 @@ python -m http.server 8001
 
 ### اتصال دستی به Paperclip محلی
 
-در Docker محلیِ دانشگاه، به `http://localhost:8001` بروید و «دریافت اجرای Paperclip» را بزنید. در n8n گراف `FaranLMS → ارزیاب دکتر سلیمانی` را دستی اجرا کنید، خروجی node پایانی را به فایل JSON ذخیره و در همین صفحه بارگذاری کنید. این feed فقط run metadata را می‌خواند؛ prompt، شرح تسک، دیدگاه، provider trace، credential و دادهٔ دانشجو را صادر نمی‌کند. اگر feed خالی است، Paperclip هنوز اجرای عامل ثبت نکرده است. برای اجرای محلی این Docker profile و محدودیت‌هایش، [راهنمای اپراتوری FaranLMS](https://github.com/maddixmhn/faran/blob/master/infra/workflow/README.md) را ببینید.
+در Docker محلیِ دانشگاه، به `http://localhost:8001` بروید و «دریافت اجرای Paperclip» را بزنید. در n8n گراف `FaranLMS → ارزیاب دکتر سلیمانی` را دستی اجرا کنید، خروجی node پایانی را به فایل JSON ذخیره و در همین صفحه بارگذاری کنید. این feed فقط run metadata را می‌خواند؛ prompt، شرح تسک، دیدگاه، provider trace، credential و دادهٔ دانشجو را صادر نمی‌کند. اگر feed خالی است، Paperclip هنوز اجرای عامل ثبت نکرده است. برای اجرای محلی این Docker profile و محدودیت‌هایش، [راهنمای اپراتوری FaranLMS](https://github.com/maddixmhn/faranlms/blob/master/infra/workflow/README.md) را ببینید.
 
 برای اجرای Docker از ریشهٔ مخزن FaranLMS:
 
@@ -180,7 +180,7 @@ tests/                  آزمون‌های موجود برای هستهٔ مح�
 - [روش ارزیابی، شاخص‌ها و محدودیت‌ها](docs/evaluation-method.md)
 - [مقالهٔ پروژه و منابع](docs/ARTICLE.md)
 - [نقشهٔ اجرایی دو پروژه](docs/PROJECT-PLAN.md)
-- [درصد فازها و گزارش هر نوبت](https://github.com/maddixmhn/faran/blob/master/docs/DELIVERY-STATUS.md)
+- [درصد فازها و گزارش هر نوبت](https://github.com/maddixmhn/faranlms/blob/master/docs/DELIVERY-STATUS.md)
 
 مقاله یک گزارش طراحی/ارزیابی نمونه است؛ fixtureهای داخل برنامه نتیجهٔ تجربی دانشگاه واقعی نیستند. دانشجو باید صحت منابع و داده‌ها را بررسی کند و نحوهٔ استفاده از ابزارهای کمکی را مطابق مقررات درس اعلام کند.
 
@@ -190,7 +190,7 @@ tests/                  آزمون‌های موجود برای هستهٔ مح�
 
 ## ارائه و دسترسی
 
-[سامانه](https://sievert-eval.vercel.app/) · [ارائهٔ درسی و نسخهٔ چاپی](https://sievert-eval.vercel.app/docs/seminar.html) · [مقاله](docs/ARTICLE.md) · [کد پروژه](https://github.com/maddixmhn/sievert)
+[سامانه](https://x-ray-eval.vercel.app/) · [ارائهٔ درسی و نسخهٔ چاپی](https://x-ray-eval.vercel.app/docs/seminar.html) · [مقاله](docs/ARTICLE.md) · [کد پروژه](https://github.com/maddixmhn/x-ray)
 گراف ایستای پنج فایل هستهٔ دو پروژه با Graphify شامل ۵۰ گره، ۷۱ رابطه و ۹ اجتماع است. برای سرویس خلاصهٔ اجرا نمادی استخراج نشد. [دادهٔ گراف](docs/code-graph.json)
 
 ## انتشار روی Cloudflare Pages

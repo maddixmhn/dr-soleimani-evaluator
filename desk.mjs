@@ -73,7 +73,7 @@ function draw(){
   document.documentElement.dir=fa?'rtl':'ltr'
   document.title=t('X-RAY', '\u2066X-RAY\u2069')+' · '+t('Control room','اتاق کنترل')
   $('desk').innerHTML=`<header><img src="icon.svg" alt=""><strong>${t('X-RAY','\u2066X-RAY\u2069')}</strong>
-  <nav><a href="docs/projects/">${t("Projects","پروژه‌ها")}</a><a href="room/room.html">${t('FaranLMS monitor','پایش FaranLMS')}</a><a href="archive.html">${t('Course archive','بایگانی درس')}</a><button id="setup">${t('Install','نصب')}</button></nav>
+  <nav><a href="docs/projects/">${t("Projects","پروژه‌ها")}</a><a href="room/room.html">${t('FaranLMS monitor','پایش FaranLMS')}</a><a href="library/index.html">${t('Archive','بایگانی')}</a><button id="setup">${t('Install','نصب')}</button></nav>
   <button id="lang">${t('فارسی','English')}</button></header>
   <div class="line facts"><h1>${t('Testing hall','سالن آزمون')}</h1>
   <span id="status" role="status">${t('No runs yet','هنوز اجرایی ثبت نشده')}</span></div>
@@ -178,8 +178,8 @@ async function start(e){
 }
 function install(button){
   document.querySelectorAll('[data-os]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
-  const prefix=button.textContent==='Windows'?'docker compose -f .\\perkan\\compose.yaml ':'docker compose -f ./perkan/compose.yaml '
-  const commands=['git clone https://github.com/maddixmhn/sievert.git perkan',...['build','up -d --wait','stop','down --rmi local'].map(c=>prefix+c)]
+  const prefix=button.textContent==='Windows'?'docker compose -f .\\x-ray\\compose.yaml ':'docker compose -f ./x-ray/compose.yaml '
+  const commands=['git clone https://github.com/maddixmhn/x-ray.git',...['build','up -d --wait','stop','down --rmi local'].map(c=>prefix+c)]
   const labels=fa?['دریافت','ساخت تصویر','شروع','توقف','حذف']:['Clone','Build image','Start','Stop','Remove']
   $('commands').innerHTML=commands.map((cmd,i)=>`<pre dir="ltr">${cmd}</pre><button data-copy="${i}">${t('Copy','کپی')} · ${labels[i]}</button>`).join('')+'<p>http://127.0.0.1:18001</p>'
   document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
@@ -191,12 +191,12 @@ async function update(){
   const out=$('release')
   out.textContent=t('Checking…','در حال بررسی…')
   try{
-    const res=await fetch('https://api.github.com/repos/maddixmhn/sievert/releases?per_page=100',{signal:AbortSignal.timeout(10000)})
+    const res=await fetch('https://api.github.com/repos/maddixmhn/x-ray/releases?per_page=100',{signal:AbortSignal.timeout(10000)})
     if(!res.ok)throw Error()
     const tags=(await res.json()).filter(r=>!r.draft&&!r.prerelease&&r.assets.some(a=>/\.apk$/i.test(a.name))&&/^(android-)?v?\d+\.\d+\.\d+$/.test(r.tag_name))
     if(!tags.length)throw Error()
     const release=tags.filter(r=>newer(r.tag_name)).sort((a,b)=>b.tag_name.replace(/^\D+/,'').localeCompare(a.tag_name.replace(/^\D+/,''),'en',{numeric:true}))[0]
-    out.innerHTML=release?`<a href="https://github.com/maddixmhn/sievert/releases/tag/${release.tag_name}">${t('Open release','مشاهدهٔ نسخه')} ${release.tag_name}</a>`:t('No newer Android release found.','نسخهٔ جدیدتری برای اندروید پیدا نشد.')
+    out.innerHTML=release?`<a href="https://github.com/maddixmhn/x-ray/releases/tag/${release.tag_name}">${t('Open release','مشاهدهٔ نسخه')} ${release.tag_name}</a>`:t('No newer Android release found.','نسخهٔ جدیدتری برای اندروید پیدا نشد.')
   }catch{out.textContent=t('Could not verify Android releases.','بررسی نسخه‌های اندروید ممکن نشد.')}
 }
 draw()

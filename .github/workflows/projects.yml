@@ -40,7 +40,7 @@ jobs:
           (cd results/target && node ../../measure/xray.mjs "$TARGET")
       - run: |
           mkdir -p results/{faran,sievert}
-          (cd results/faran && node ../../measure/xray.mjs https://github.com/maddixmhn/faran.git)
+          (cd results/faran && node ../../measure/xray.mjs https://github.com/maddixmhn/faranlms.git)
           (cd results/sievert && node ../../measure/xray.mjs ../..)
           node -e "for(const p of ['faran','sievert'])if(!require('./results/'+p+'/report.json').raw.revision)process.exit(1)"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
