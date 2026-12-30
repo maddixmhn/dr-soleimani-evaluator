@@ -73,7 +73,7 @@ function draw(){
   document.documentElement.dir=fa?'rtl':'ltr'
   document.title=t('X-RAY', '\u2066X-RAY\u2069')+' · '+t('Control room','اتاق کنترل')
   $('desk').innerHTML=`<header><img src="icon.svg" alt=""><strong>${t('X-RAY','\u2066X-RAY\u2069')}</strong>
-  <nav><a href="room/room.html">${t('FaranLMS monitor','پایش FaranLMS')}</a><a href="archive.html">${t('Course archive','بایگانی درس')}</a><button id="setup">${t('Install','نصب')}</button></nav>
+  <nav><a href="docs/projects/">${t("Projects","پروژه‌ها")}</a><a href="room/room.html">${t('FaranLMS monitor','پایش FaranLMS')}</a><a href="archive.html">${t('Course archive','بایگانی درس')}</a><button id="setup">${t('Install','نصب')}</button></nav>
   <button id="lang">${t('فارسی','English')}</button></header>
   <div class="line facts"><h1>${t('Testing hall','سالن آزمون')}</h1>
   <span id="status" role="status">${t('No runs yet','هنوز اجرایی ثبت نشده')}</span></div>
