@@ -25,7 +25,8 @@ simulator)
     xcrun simctl install "$device" ios/out/Build/Products/Release-iphonesimulator/App.app
     xcrun simctl launch "$device" "$id"; sleep 12
     xcrun simctl io "$device" screenshot "shots/$kind.png"
-    xcrun simctl spawn "$device" launchctl list | grep -q "$id" || { echo "$name closed itself on $kind"; exit 1; }
+    running=$(xcrun simctl spawn "$device" launchctl list) # read all of it: grep -q would break the pipe and look like a crash
+    grep -q "$id" <<< "$running" || { echo "$name closed itself on $kind"; exit 1; }
     xcrun simctl shutdown "$device"
   done ;;
 device)
