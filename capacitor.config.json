@@ -1,1 +1,11 @@
-{"appId": "org.faran.sievert", "appName": "X-RAY", "webDir": "www", "server": {"androidScheme": "https"}}
+{
+  "appId": "org.faran.sievert",
+  "appName": "X-RAY",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "ios": {
+    "contentInset": "always"
+  }
+}

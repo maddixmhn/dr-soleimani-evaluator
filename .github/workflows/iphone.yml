@@ -1,0 +1,30 @@
+name: iPhone and iPad
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: [apple/**, .github/workflows/iphone.yml, android-documents.js, copy-web.mjs, capacitor.config.json, package-lock.json]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: apple/build.sh simulator
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iphone-pictures
+          path: shots/
+      - run: apple/build.sh device
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-ipa
+          path: '*-unsigned.ipa'
+          if-no-files-found: error
