@@ -1,4 +1,4 @@
-// Loaded only in the Android bundle.
+// Loaded only in the Android and iPhone bundles. The origin of an iPhone page reads "null", so protocol and host are compared.
 function saveOnAndroid(blob, name) {
   const plugin = window.Capacitor?.Plugins?.StudyDocuments;
   if (!plugin) return false;
@@ -22,7 +22,7 @@ window.addEventListener('DOMContentLoaded', () => {
     const anchor = event.target.closest('a[href]');
     if (!anchor || event.defaultPrevented) return;
     const url = new URL(anchor.href);
-    if (url.origin !== location.origin || !/\.(pdf|json|csv)$/i.test(url.pathname)
+    if (url.protocol !== location.protocol || url.host !== location.host || !/\.(pdf|json|csv)$/i.test(url.pathname)
         || (!anchor.hasAttribute('download') && !url.pathname.endsWith('.pdf'))) return;
     event.preventDefault();
     fetch(url).then(response => {
