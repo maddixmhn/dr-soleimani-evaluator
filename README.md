@@ -1,5 +1,7 @@
 # X-RAY
 
+**Agent Performance & Resilience Observatory** · part of FARAN LAB
+
 An independent evaluator for software agents and for whole projects. It reads what happened, gives a score with reasons, and shows where work waits.
 
 **[Open X-RAY](https://x-ray-eval.vercel.app)** (admin / admin) · [Android app](https://github.com/maddixmhn/x-ray/releases/latest) · [فارسی](README.fa.md)

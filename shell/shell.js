@@ -32,7 +32,7 @@
     addEventListener('hashchange', () => { mark(); root.classList.remove('open') }); addEventListener('popstate', mark); addEventListener('place', mark)
     const lang = el('button', { id: 'uiLang', type: 'button', textContent: fa ? 'English' : 'فارسی', onclick() { try { localStorage.lang = fa ? 'en' : 'fa' } catch {} const u = new URL(location); u.search = ''; location.replace(u); if (location.hash) location.reload() } })
     const out = el('button', { id: 'uiOut', type: 'button', textContent: t(['Log out', 'خروج']), onclick() { try { localStorage.removeItem('demo-admin'); sessionStorage.removeItem('demo-admin') } catch {} location.href = '/login.html' } })
-    const brand = el('a', { className: 'brand', href: '/' }, el('img', { src: M.mark, alt: '', width: 30, height: 30 }), el('b', { textContent: M.name, dir: 'ltr' }))
+    const brand = el('a', { className: 'brand', href: '/' }, el('img', { src: M.mark, alt: '', width: 30, height: 30 }), el('span', {}, el('b', { textContent: M.name, dir: 'ltr' }), el('small', { textContent: t(M.full) }), el('small', { textContent: 'FARAN LAB', dir: 'ltr' })))
     const side = el('aside', { id: 'side' }, brand, nav, el('div', { className: 'foot' }, el('a', { href: M.peer[0], textContent: M.peer[1] }), el('a', { href: M.git, textContent: 'GitHub' }), lang, out))
     side.dir = fa ? 'rtl' : 'ltr'; side.lang = fa ? 'fa' : 'en'
     const open = el('button', { id: 'uiMenu', type: 'button', textContent: t(['Menu', 'فهرست']), onclick() { show(!root.classList.contains('open')) } })
