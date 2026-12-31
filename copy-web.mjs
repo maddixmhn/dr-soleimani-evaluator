@@ -2,7 +2,7 @@ import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 const web = new URL('./www/', import.meta.url);
 await rm(web, { recursive: true, force: true });
 await mkdir(web, { recursive: true });
-const files = ['hall.mjs','desk.mjs','run.mjs','desk.css','index.html', 'login.html', 'gate.js', 'shell/shell.js', 'shell/shell.css', 'shell/menu.js', 'report/index.html', 'start/index.html', 'start/apps.html', 'pictures/index.html', 'docs/projects/index.html', 'docs/projects/examples.js', 'app.js', 'core.mjs', 'semester/events.json', 'sw.js', 'manifest.webmanifest', 'icon.svg'];
+const files = ['hall.mjs','desk.mjs','run.mjs','desk.css','index.html', 'login.html', 'gate.js', 'shell/shell.js', 'shell/shell.css', 'shell/menu.js', 'report/index.html', 'start/index.html', 'start/apps.html', 'start/update.mjs', 'pictures/index.html', 'docs/projects/index.html', 'docs/projects/examples.js', 'app.js', 'core.mjs', 'semester/events.json', 'sw.js', 'manifest.webmanifest', 'icon.svg'];
 files.push('room/room.html', 'room/room.css', 'room/room.mjs', 'room/evaluate.mjs', 'room/connect.mjs');
 files.push(
   'lab/index.html',
@@ -10,6 +10,7 @@ files.push(
   'lab/lab.mjs',
   'lab/metrics.mjs',
   'lab/capacity.html',
+  'lab/METHOD-FA.md',
   'lab/capacity.css',
   'lab/capacity.mjs',
   'lab/queue-model.mjs',
