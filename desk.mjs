@@ -1,7 +1,7 @@
 import {hall,benches} from './hall.mjs'
 import {formats,examples,parse,runCase,agreement,compare,newer,savedRuns} from './run.mjs'
 const $=id=>document.getElementById(id)
-const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
 let fa=false,history=[],busy=false,active=null,prior=0,uploaded,selection='inspect',agent='full',modelName='',judge='',warning=''
 try{
   fa=localStorage.lang==='fa'
