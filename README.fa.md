@@ -2,6 +2,8 @@
 
 # X-RAY
 
+**رصدخانهٔ عملکرد و تاب‌آوری عامل‌ها** · بخشی از FARAN LAB
+
 ارزیاب مستقل برای عامل‌های نرم‌افزاری و برای هر پروژه. رویدادها را می‌خواند، با دلیل نمره می‌دهد و نشان می‌دهد کار کجا معطل می‌ماند.
 
 **[باز کردن X-RAY](https://x-ray-eval.vercel.app)** (admin / admin) · [برنامهٔ اندروید](https://github.com/maddixmhn/x-ray/releases/latest) · [English](README.md)
