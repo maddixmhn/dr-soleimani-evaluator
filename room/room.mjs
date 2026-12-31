@@ -61,4 +61,4 @@ async function reviews() {
 }
 $('reviewForm').onsubmit = async e => { e.preventDefault(); const b = Object.fromEntries(new FormData(e.target)); b.score = Number(b.score); const r = await fetch(REVIEWS, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }).catch(() => null); $('reviewNote').textContent = r?.ok ? (en ? 'Thank you, your review is saved.' : 'سپاسگزارم، نظر شما ثبت شد.') : (en ? 'It was not saved. Please try again later.' : 'ثبت نشد. لطفاً کمی بعد دوباره امتحان کنید.'); if (r?.ok) { e.target.reset(); reviews(); } };
 const want = new URLSearchParams(location.search).get('project'); if (want === 'sievert' || want === 'perkan') $('reviewForm').elements.project.value = 'sievert';
-words(); demo().then(s => source || use(s)).catch(() => { $('when').textContent = t('lost'); });
+words(); if (!link.get('connect')) demo().then(s => source || use(s)).catch(() => { $('when').textContent = t('lost'); });
