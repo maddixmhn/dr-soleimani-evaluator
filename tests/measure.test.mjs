@@ -80,7 +80,7 @@ test('dashboard renders both real examples and compares in both languages',()=>{
  assert.equal(vm.runInContext('reports.length',context),2)
  vm.runInContext('second=1;render()',context)
  assert.ok(nodes.some(x=>x.textContent==='No provable difference'))
- elements['#language'].onclick()
+ vm.runInContext('fa=true;render()',context)   // the sidebar sets the language
  assert.equal(document.documentElement.dir,'rtl')
  assert.ok(nodes.some(x=>x.textContent==='تفاوت اثبات نشد'))
 })

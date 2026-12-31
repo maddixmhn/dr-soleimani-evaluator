@@ -5,7 +5,7 @@
   const write = store => { try { store.setItem(KEY, 'yes') } catch {} }
   if (!form) {
     if (!read(localStorage) && !read(sessionStorage)) location.replace('/login.html#' + location.pathname + location.search + location.hash)
-    else write(sessionStorage) // a new tab: the older dashboard looks there
+    else write(sessionStorage)
     return
   }
   // On a phone the keyboard would open at once and push the page under the clock.
@@ -29,9 +29,13 @@
       return
     }
     write(localStorage); write(sessionStorage)
-    const to = location.hash.slice(1)
-    // only a path of this site; "//host" would lead away
-    location.replace(/^\/(?![\/\\])/.test(to) ? to : /^[\w-]+$/.test(to) ? '/dashboard.html#' + to : form.dataset.home)
+    // Only a page of this site: the address is read by the browser and just its path is used, never another host.
+    let to = form.dataset.home
+    try {
+      const u = new URL(location.hash.slice(1) || to, location.origin)
+      if (u.origin === location.origin && /^\/[\w\-./]*$/.test(u.pathname) && !u.pathname.startsWith('//')) to = u.pathname + u.search + u.hash
+    } catch {}
+    location.assign(new URL(to, location.origin))
   })
   show()
 })()

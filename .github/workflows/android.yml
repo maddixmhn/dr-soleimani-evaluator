@@ -8,7 +8,7 @@ on:
       - android/**
       - android-documents.js
       - index.html
-      - archive.html
+      - shell/**
       - desk.*
       - run.mjs
       - icon.svg

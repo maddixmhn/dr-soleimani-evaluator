@@ -2,8 +2,6 @@
 !index.html
 !app.js
 !core.mjs
-!style.css
-!site.css
 !icon.svg
 !sw.js
 !manifest.webmanifest
@@ -26,11 +24,8 @@ semester/*
 !docs/semester-web.html
 !docs/semester-web.json
 
-!dashboard.html
 !login.html
 !gate.js
-!library
-!library/**
 
 !docs/execution-evidence.png
 !docs/execution-evidence.json
@@ -58,8 +53,6 @@ semester/*
 !docs/verified-organization.jpg
 !docs/verified-evaluation-lab.jpg
 
-!studio.css
-!studio.js
 !docs/project-status.json
 !api
 !api/project-status.js
@@ -69,7 +62,6 @@ semester/*
 !package.json
 !package-lock.json
 
-!archive.html
 !desk.css
 !desk.mjs
 !run.mjs
@@ -77,4 +69,14 @@ semester/*
 !hall.mjs
 !docs/projects
 !docs/projects/**
-!back.js
+
+!shell
+!shell/**
+!report
+!report/**
+!start
+!start/**
+!pictures
+!pictures/**
+!vercel.json
+!docs/homelable-evidence.jpg

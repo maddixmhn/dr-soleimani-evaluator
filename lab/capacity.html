@@ -1,18 +1,13 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="مقایسهٔ ظرفیت، انتظار و رد درخواست در صف‌های مارکوفی">
-  <title>&#x2066;X-RAY&#x2069; · مدل‌سازی ظرفیت صف | ارزیاب دکتر سلیمانی</title>
-  <link rel="stylesheet" href="./lab.css">
-  <link rel="stylesheet" href="./capacity.css">
-  <script type="module" src="./capacity.mjs"></script>
-<link rel="icon" href="../icon.svg"><script src="/back.js"></script></head>
-<body>
-<header class="mast"><a class="brand" href="/dashboard.html">ارزیاب دکتر سلیمانی</a><nav aria-label="پیوندهای پژوهش"><a href="./index.html">آزمایشگاه داده</a><a href="/docs/article.html">مقالهٔ ارزیابی</a></nav></header>
-<main>
-  <div class="intro"><p>آزمایشگاه ارزیابی کارایی</p><h1>مدل‌سازی ظرفیت صف</h1><p>دو طرح را با بار یکسان مقایسه کنید و ببینید افزایش ظرفیت چه اثری بر انتظار، رد درخواست و گذردهی دارد.</p></div>
+<html lang="en" dir="ltr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X-RAY · Queue model</title>
+<link rel="icon" href="/icon.svg"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="capacity.css"><link rel="stylesheet" href="/shell/shell.css">
+<script src="/gate.js"></script><script src="/shell/menu.js"></script><script src="/shell/shell.js"></script>
+</head>
+<body><main class="page lab" lang="fa" dir="rtl">
+<div class="intro"><p>آزمایشگاه ارزیابی کارایی</p><h1>مدل‌سازی ظرفیت صف</h1><p>دو طرح را با بار یکسان مقایسه کنید و ببینید افزایش ظرفیت چه اثری بر انتظار، رد درخواست و گذردهی دارد.</p></div>
   <form class="panel" id="queue-form" autocomplete="off">
     <div class="fields">
       <label>نرخ ورود (درخواست بر ثانیه)<input name="arrival" type="number" value="0.8" min="0" max="1000000" step="any" inputmode="decimal" required></label>
@@ -53,7 +48,4 @@
     <p>صف نامحدود زمانی پایدار است که نرخ ورود از مجموع ظرفیت خدمت کمتر باشد. در صف محدود، حالت پر باعث رد ورود می‌شود. میانگین انتظار با توزیع ایستا و گذردهی پذیرفته‌شده محاسبه می‌شود.</p>
     <p><a href="https://web.mit.edu/1.041/www/lectures/L8-queuing-models-2026sp.pdf">مدل‌های صف در MIT</a> · <a href="https://www.math.cuhk.edu.hk/course_builder/2425/math4240/tuto12.pdf">توازن حالت و صف محدود در CUHK</a></p>
   </details>
-</main>
-<footer aria-label="انتساب پروژه"><div class="publisher-credit" dir="ltr" style="text-align:center;padding:.5rem .75rem;font-size:.875rem"><bdi lang="en" dir="ltr">Powered by</bdi> <a href="https://github.com/maddixmhn" rel="me"><bdi dir="rtl">محمد مهرانی</bdi></a></div></footer>
-</body>
-</html>
+</main><script type="module" src="./capacity.mjs"></script></body></html>

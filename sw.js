@@ -1,6 +1,6 @@
 const CACHE_PREFIX = 'soleimani-evaluator-shell-';
-const CACHE = CACHE_PREFIX + 'v21';
-const SHELL = ['/login.html','/gate.js','/back.js','/library/index.html','/library/library.css','/library/library.mjs','/library/items.mjs','/hall.mjs','/topology/brand/Vazirmatn.woff2','/desk.css','/desk.mjs','/run.mjs','/', '/style.css', '/studio.css', '/studio.js', '/docs/project-status.json', '/app.js', '/core.mjs', '/manifest.webmanifest', '/icon.svg',
+const CACHE = CACHE_PREFIX + 'v22';
+const SHELL = ['/login.html','/gate.js','/shell/shell.js','/shell/shell.css','/shell/menu.js','/hall.mjs','/topology/brand/Vazirmatn.woff2','/desk.css','/desk.mjs','/run.mjs','/', '/docs/project-status.json', '/app.js', '/core.mjs', '/manifest.webmanifest', '/icon.svg',
   '/lab/capacity.html', '/lab/lab.css', '/lab/capacity.css', '/lab/capacity.mjs', '/lab/queue-model.mjs'];
 const OFFLINE_PAGES = new Set(['/', '/index.html']);
 
