@@ -46,6 +46,9 @@ function words() { document.documentElement.lang = loc(); document.documentEleme
 const f = $('connectForm').elements;
 $('plug').onclick = () => $('connect').showModal(); $('cancel').onclick = () => $('connect').close(); f.how.onchange = () => { $('far').hidden = f.how.value === 'demo'; };
 $('connectForm').onsubmit = async e => { e.preventDefault(); $('connectNote').textContent = '…'; try { const s = f.how.value === 'demo' ? await demo() : (f.how.value === 'mcp' ? mcp : api)({ url: f.url.value, key: f.key.value.trim() }); await s.view(); f.key.value = ''; $('connectNote').textContent = ''; $('connect').close(); use(s); } catch (x) { $('connectNote').textContent = `${t('lost')}: ${x.message}`; } };
+// The start script of FaranLMS opens this page with the address and the read-only key after #. That part never leaves the browser.
+const link = new URLSearchParams(location.hash.slice(1));
+if (link.get('connect')) { f.how.value = 'api'; f.url.value = link.get('connect'); f.key.value = link.get('key') ?? ''; $('far').hidden = false; history.replaceState(null, '', location.pathname + location.search); $('connect').showModal(); $('connectForm').requestSubmit(); }
 $('save').onclick = () => { if (!result) return; const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify({ schema: 'sievert/v1', made: new Date().toISOString(), university: { source: view.source, seed: view.seed, students: view.students, week: view.week, total: view.total }, ...result }, null, 2)], { type: 'application/json' })), download: `perkan-week-${view.week}.json` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
 $('print').onclick = () => print(); $('lang').onclick = () => { en = !en; try { localStorage.setItem('lang', loc()); } catch {} words(); };
 

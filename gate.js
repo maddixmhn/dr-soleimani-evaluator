@@ -4,7 +4,7 @@
   const read = store => { try { return store.getItem(KEY) === 'yes' } catch { return false } }
   const write = store => { try { store.setItem(KEY, 'yes') } catch {} }
   if (!form) {
-    if (!read(localStorage) && !read(sessionStorage)) location.replace('/login.html#' + location.pathname + location.search)
+    if (!read(localStorage) && !read(sessionStorage)) location.replace('/login.html#' + location.pathname + location.search + location.hash)
     else write(sessionStorage) // a new tab: the older dashboard looks there
     return
   }
