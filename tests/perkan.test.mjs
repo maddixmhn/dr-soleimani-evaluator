@@ -47,18 +47,16 @@ test('release versions compare numerically and keep Android identity',()=>{
   assert.equal(newer('android-v1.10.0'),true)
   for(const tag of ['android-v1.6.0','android-v1.7.0','v1.5.9','v2.0.0-beta','other'])assert.equal(newer(tag),false)
   assert.match(read('android/app/build.gradle'),/applicationId "org\.faran\.sievert"[\s\S]*versionCode 8[\s\S]*versionName "1.7.0"/)
-  for(const f of ['desk.mjs','run.mjs','desk.css','archive.html']){
+  for(const f of ['desk.mjs','run.mjs','desk.css','shell']){
     for(const config of ['Dockerfile','copy-web.mjs','.vercelignore','.dockerignore'])assert.ok(read(config).includes(f))
   }
 })
 test('entry pages carry X-RAY and the old home fragments still have destinations',()=>{
-  for(const file of ['index.html','login.html','archive.html','dashboard.html','lab/index.html','lab/capacity.html','room/room.html','docs/article.html','docs/presentation.html','topology/index.html']){
+  for(const file of ['index.html','login.html','report/index.html','start/index.html','lab/index.html','lab/capacity.html','room/room.html','docs/article.html','docs/presentation.html','topology/index.html']){
     assert.match(read(file),/<title>[^<]*X-RAY/i)
   }
-  for(const id of ['tools','downloads']){
-    assert.ok(read('desk.mjs').includes('#'+id))
-    assert.ok(read('archive.html').includes('id="'+id+'"'))
-  }
+  const from=JSON.parse(read('vercel.json')).redirects.map(r=>r.source)
+  for(const old of ['/archive.html','/dashboard.html','/library/:path*'])assert.ok(from.includes(old),old)
 })
 
 test('legacy saved demo opens without changing imported sources or storage',async()=>{
@@ -72,17 +70,16 @@ test('legacy saved demo opens without changing imported sources or storage',asyn
 })
 
 test('public pages and app labels use the current brands',()=>{
-  for(const file of ['index.html','archive.html','dashboard.html','login.html','lab/index.html','lab/capacity.html','room/room.html','docs/article.html','docs/presentation.html','docs/seminar.html','docs/semester-web.html','topology/index.html','topology/view.html','topology/term-review.html','topology/campus-sources.html']){
+  for(const file of ['index.html','report/index.html','start/index.html','start/apps.html','pictures/index.html','login.html','lab/index.html','lab/capacity.html','room/room.html','docs/article.html','docs/presentation.html','docs/seminar.html','docs/semester-web.html','topology/index.html','topology/term-review.html','topology/campus-sources.html']){
     const html=read(file)
     assert.match(html,/<title>[^<]*X-RAY/)
     assert.match(html,/rel="icon"/)
     assert.doesNotMatch(html.replace(/(?:href|value|src)="[^"]*"|https?:\/\/[^\s"']+/g,''),/perkan|sievert|پرکان|سیورت|\bFaran\b|فاران/,file)
   }
-  for(const file of ['desk.mjs','room/room.mjs','README.md','README.fa.md','manifest.webmanifest','studio-menu.json','capacitor.config.json','android/app/src/main/res/values/strings.xml','package.json']){
+  for(const file of ['desk.mjs','room/room.mjs','README.md','README.fa.md','manifest.webmanifest','shell/menu.js','capacitor.config.json','android/app/src/main/res/values/strings.xml','package.json']){
     const copy=read(file).replace(/https?:\/\/[^\s"']+|github\.com\/maddixmhn\/sievert|faran-web|faran-event-schema|sievert-eval\.vercel\.app|org\.faran\.sievert|project=sievert|sievert\/v1|perkan-week-|perkanRuns|perkan(?=[/\\])|want === '(perkan|sievert)'|value = 'sievert'| perkan'/g,'')
     assert.doesNotMatch(copy,/perkan|sievert|پرکان|سیورت|\bFaran\b|فاران/,file)
   }
   assert.equal(JSON.parse(read('capacitor.config.json')).appName,'X-RAY')
   assert.equal(JSON.parse(read('manifest.webmanifest')).short_name,'X-RAY')
-  assert.equal(read('icon.svg'),read('topology/favicon.svg'))
 })

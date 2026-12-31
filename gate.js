@@ -5,7 +5,7 @@
   const write = store => { try { store.setItem(KEY, 'yes') } catch {} }
   if (!form) {
     if (!read(localStorage) && !read(sessionStorage)) location.replace('/login.html#' + location.pathname + location.search + location.hash)
-    else write(sessionStorage) // a new tab: the older dashboard looks there
+    else write(sessionStorage)
     return
   }
   // On a phone the keyboard would open at once and push the page under the clock.
@@ -31,7 +31,7 @@
     write(localStorage); write(sessionStorage)
     const to = location.hash.slice(1)
     // only a path of this site; "//host" would lead away
-    location.replace(/^\/(?![\/\\])/.test(to) ? to : /^[\w-]+$/.test(to) ? '/dashboard.html#' + to : form.dataset.home)
+    location.replace(/^\/(?![\/\\])/.test(to) ? to : form.dataset.home)
   })
   show()
 })()

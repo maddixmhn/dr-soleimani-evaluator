@@ -1,18 +1,13 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#19142a">
-  <title>&#x2066;X-RAY&#x2069; · آزمایشگاه ارزیابی | دکتر سلیمانی</title>
-  <link rel="stylesheet" href="./lab.css">
-  <script src="./papaparse-5.7.0.js" defer></script>
-  <script type="module" src="./lab.mjs"></script>
-<link rel="icon" href="../icon.svg"><script src="/back.js"></script></head>
-<body>
-<header class="mast"><a class="brand" href="/dashboard.html">ارزیاب دکتر سلیمانی</a><nav><a href="./capacity.html">مدل‌سازی ظرفیت صف</a><a href="/docs/article.html">مقاله و روش</a><a href="/docs/presentation.html">ارائهٔ درس</a><a href="/topology/index.html?design=evaluator-evidence">نقشهٔ زیرساخت</a></nav></header>
-<main>
-  <div class="intro"><p>ارزیابی کارایی سیستم‌های کامپیوتری</p><h1>آزمایشگاه ارزیابی</h1><p>فایل شواهد را وارد کنید، سنجه‌ها را محاسبه کنید و مسیر هر نقش و تسک را در دانشگاه دنبال کنید.</p></div>
+<html lang="en" dir="ltr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X-RAY · Data lab</title>
+<link rel="icon" href="/icon.svg"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="/shell/shell.css">
+<script src="/gate.js"></script><script src="/shell/menu.js"></script><script src="/shell/shell.js"></script>
+</head>
+<body><main class="page lab" lang="fa" dir="rtl">
+<div class="intro"><p>ارزیابی کارایی سیستم‌های کامپیوتری</p><h1>آزمایشگاه ارزیابی</h1><p>فایل شواهد را وارد کنید، سنجه‌ها را محاسبه کنید و مسیر هر نقش و تسک را در دانشگاه دنبال کنید.</p></div>
   <nav class="switch" aria-label="بخش‌های آزمایشگاه">
     <button id="show-calculator" aria-pressed="true">ماشین‌حساب ارزیابی</button>
     <button id="show-university" aria-pressed="false">نقشه و دفتر تسک</button>
@@ -38,7 +33,7 @@
     </section>
   </section>
   <section id="university" hidden aria-label="نقشهٔ دانشگاه">
-    <div class="panel"><div class="panel-head"><div><h2>سازمان دانشگاه</h2><p id="catalog-status" role="status">در حال خواندن فهرست نقش‌ها…</p></div><a class="button" href="/topology/index.html?design=evaluator-evidence">ویرایشگر نقشه</a></div>
+    <div class="panel"><div class="panel-head"><div><h2>سازمان دانشگاه</h2><p id="catalog-status" role="status">در حال خواندن فهرست نقش‌ها…</p></div><a class="button" href="/topology/?design=evaluator-evidence">ویرایشگر نقشه</a></div>
       <div class="tree" aria-label="درخت سازمان">
         <div class="tree-root">دانشگاه دیجیتال FaranLMS</div><div class="branches" id="branches"></div>
         <label>جست‌وجوی شناسهٔ نقش، تسک یا اجرا<input id="role-query" type="search" placeholder="role-0001"></label>
@@ -52,6 +47,4 @@
       <div id="task-list"></div><button id="export-tasks">دانلود دفتر تسک</button>
     </div>
   </section>
-</main>
-<footer aria-label="انتساب پروژه"><div class="publisher-credit" dir="ltr" style="grid-column:1/-1;flex:1 0 100%;text-align:center;padding:.5rem .75rem;font-size:.875rem"><bdi lang="en" dir="ltr">Powered by</bdi> <a href="https://github.com/maddixmhn" rel="me" style="color:inherit;text-decoration:underline"><bdi dir="rtl">محمد مهرانی</bdi></a></div></footer></body>
-</html>
+</main><script src="./papaparse-5.7.0.js" defer></script><script type="module" src="./lab.mjs"></script></body></html>

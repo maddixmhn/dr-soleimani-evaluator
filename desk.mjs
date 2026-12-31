@@ -2,7 +2,6 @@ import {hall,benches} from './hall.mjs'
 import {formats,examples,parse,runCase,agreement,compare,newer,savedRuns} from './run.mjs'
 const $=id=>document.getElementById(id)
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-if(['#tools','#downloads'].includes(location.hash))location.replace('archive.html'+location.hash)
 let fa=false,history=[],busy=false,active=null,prior=0,uploaded,selection='inspect',agent='full',modelName='',judge='',warning=''
 try{
   fa=localStorage.lang==='fa'
@@ -72,10 +71,7 @@ function draw(){
   document.documentElement.lang=fa?'fa':'en'
   document.documentElement.dir=fa?'rtl':'ltr'
   document.title=t('X-RAY', '\u2066X-RAY\u2069')+' · '+t('Control room','اتاق کنترل')
-  $('desk').innerHTML=`<header><img src="icon.svg" alt=""><strong>${t('X-RAY','\u2066X-RAY\u2069')}</strong>
-  <nav><a href="docs/projects/">${t("Projects","پروژه‌ها")}</a><a href="room/room.html">${t('FaranLMS monitor','پایش FaranLMS')}</a><a href="library/index.html">${t('Archive','بایگانی')}</a><button id="setup">${t('Install','نصب')}</button></nav>
-  <button id="lang">${t('فارسی','English')}</button></header>
-  <div class="line facts"><h1>${t('Testing hall','سالن آزمون')}</h1>
+  $('desk').innerHTML=`<div class="line facts"><h1>${t('Testing hall','سالن آزمون')}</h1>
   <span id="status" role="status">${t('No runs yet','هنوز اجرایی ثبت نشده')}</span></div>
   <div id="stage"><div id="seats"></div></div>
   <footer><button id="pause"></button><button id="launch">${t('New run','اجرای تازه')}</button>
@@ -97,16 +93,11 @@ function draw(){
   <button class="start">${t('Start run','شروع اجرا')}</button></form>
   <p role="status" id="notice"></p></dialog><dialog id="results"><button class="close">${t('Close','بستن')}</button>
   ${history.length?`<label>${t('Saved runs','اجراهای ذخیره‌شده')}<select id="past">${history.map((r,i)=>option(i,date(r.time)+' · '+label(r.agent)+' · '+score(r)+(r.demo?t(' demo',' نمونه'):''),history.indexOf(active))).join('')}</select></label>`:''}
-  <div id="report"></div></dialog><dialog id="tools"><button class="close">${t('Close','بستن')}</button>
-  <section id="install"><h2>${t('Install X-RAY','نصب \u2066X-RAY\u2069')}</h2>
-  <p>${t('Choose a system. Copy each command into a terminal with Git and Docker Compose. Run from the same parent folder. Remove deletes the containers and local image.','سیستم را انتخاب کنید. هر دستور را در پایانه با گیت و داکر کامپوز از یک پوشه اجرا کنید. حذف، کانتینرها و تصویر محلی را پاک می‌کند.')}</p>
-  <div class="line">${['macOS','Windows','Linux'].map(os=>'<button data-os>'+os+'</button>').join('')}</div><div id="commands"></div></section>
-  <section>Android · 1.7.0 <button id="update">${t('Check for updates','بررسی به‌روزرسانی')}</button><p role="status" id="release"></p></section></dialog>`
+  <div id="report"></div></dialog>`
   $('stage').prepend(canvas)
   summary()
   document.querySelectorAll('.close').forEach(el=>el.onclick=()=>el.closest('dialog').close())
   $('launch').onclick=()=>$('drawer').showModal()
-  $('setup').onclick=()=>$('tools').showModal()
   $('results').onclose=()=>{
     if(!busy&&active){
       summary()
@@ -116,7 +107,6 @@ function draw(){
   if($('table'))$('table').onclick=()=>{single=false;report();$('results').showModal()}
   const motion=()=>$('pause').textContent=scene.paused?t('Resume','ادامه'):t('Pause','مکث')
   motion();$('pause').onclick=()=>{scene.toggle();motion()}
-  $('lang').onclick=()=>{fa=!fa;try{localStorage.lang=fa?'fa':'en'}catch{}draw()}
   if($('past'))$('past').onchange=e=>{active=history[e.target.value];index=prior=0;report()}
   $('agent').onchange=()=>{agent=$('agent').value;$('modelBox').hidden=agent!=='ollama';$('model').required=agent==='ollama'}
   $('set').onchange=()=>{selection=$('set').value;$('upload').hidden=selection!=='file'
@@ -125,8 +115,6 @@ function draw(){
   $('model').oninput=e=>modelName=e.target.value
   $('judge').oninput=e=>judge=e.target.value
   document.querySelector('form').onsubmit=start
-  document.querySelectorAll('[data-os]').forEach(b=>b.onclick=()=>install(b))
-  $('update').onclick=update
 }
 async function start(e){
   e.preventDefault()
@@ -134,7 +122,7 @@ async function start(e){
   busy=true;warning=''
   const previous=active
   const previousPrior=prior
-  document.querySelectorAll('form button,form input,form select,#lang,#past,#review').forEach(b=>b.disabled=true)
+  document.querySelectorAll('form button,form input,form select,#past,#review').forEach(b=>b.disabled=true)
   try{
     const demo=selection==='inspect'||selection==='promptfoo',file=$('file').files?.[0]
     if(selection==='file'&&file.size>250000)throw Error()
@@ -145,7 +133,6 @@ async function start(e){
     active={time:Date.now(),id:JSON.stringify([format,cases,demo]),agent:name,judge:judge.trim(),source,license,format,demo,total:cases.length,rows:[]}
     prior=0
     $('drawer').close()
-    $('setup').disabled=true
     $('launch').disabled=true
     if($('table'))$('table').disabled=true
     $('seats').innerHTML=''
@@ -166,7 +153,7 @@ async function start(e){
   }finally{
     busy=false
     if(active===previous){
-      document.querySelectorAll('form button,form input,form select,#lang,#past,#launch,#table,#setup').forEach(el=>el.disabled=false)
+      document.querySelectorAll('form button,form input,form select,#past,#launch,#table,#setup').forEach(el=>el.disabled=false)
       summary()
       $('notice').textContent=$('status').textContent=warning
       if(!$('drawer').open)$('drawer').showModal()
@@ -175,29 +162,6 @@ async function start(e){
       if(warning)$('status').textContent=warning
     }
   }
-}
-function install(button){
-  document.querySelectorAll('[data-os]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
-  const prefix=button.textContent==='Windows'?'docker compose -f .\\x-ray\\compose.yaml ':'docker compose -f ./x-ray/compose.yaml '
-  const commands=['git clone https://github.com/maddixmhn/x-ray.git',...['build','up -d --wait','stop','down --rmi local'].map(c=>prefix+c)]
-  const labels=fa?['دریافت','ساخت تصویر','شروع','توقف','حذف']:['Clone','Build image','Start','Stop','Remove']
-  $('commands').innerHTML=commands.map((cmd,i)=>`<pre dir="ltr">${cmd}</pre><button data-copy="${i}">${t('Copy','کپی')} · ${labels[i]}</button>`).join('')+'<p>http://127.0.0.1:18001</p>'
-  document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
-    try{await navigator.clipboard.writeText(commands[b.dataset.copy]);b.textContent=labels[b.dataset.copy]+t(' · copied',' · کپی شد')}
-    catch{b.textContent=t('Select the command above to copy','دستور بالا را برای کپی انتخاب کنید')}
-  })
-}
-async function update(){
-  const out=$('release')
-  out.textContent=t('Checking…','در حال بررسی…')
-  try{
-    const res=await fetch('https://api.github.com/repos/maddixmhn/x-ray/releases?per_page=100',{signal:AbortSignal.timeout(10000)})
-    if(!res.ok)throw Error()
-    const tags=(await res.json()).filter(r=>!r.draft&&!r.prerelease&&r.assets.some(a=>/\.apk$/i.test(a.name))&&/^(android-)?v?\d+\.\d+\.\d+$/.test(r.tag_name))
-    if(!tags.length)throw Error()
-    const release=tags.filter(r=>newer(r.tag_name)).sort((a,b)=>b.tag_name.replace(/^\D+/,'').localeCompare(a.tag_name.replace(/^\D+/,''),'en',{numeric:true}))[0]
-    out.innerHTML=release?`<a href="https://github.com/maddixmhn/x-ray/releases/tag/${release.tag_name}">${t('Open release','مشاهدهٔ نسخه')} ${release.tag_name}</a>`:t('No newer Android release found.','نسخهٔ جدیدتری برای اندروید پیدا نشد.')
-  }catch{out.textContent=t('Could not verify Android releases.','بررسی نسخه‌های اندروید ممکن نشد.')}
 }
 draw()
 if('serviceWorker' in navigator && !window.Capacitor)navigator.serviceWorker.register('/sw.js').catch(()=>{})
