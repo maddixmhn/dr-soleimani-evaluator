@@ -11,7 +11,7 @@
     "android:open": "npx cap open android"
   },
   "dependencies": {
-    "@capacitor/android": "^8.6.2",
+    "@capacitor/android": "^9.2.1",
     "@capacitor/core": "^8.6.2",
     "@vercel/blob": "^3.0.1"
   },
