@@ -129,12 +129,16 @@ export function distribution(values) {
 
 function summarize(rows) {
   const status = Object.create(null);
-  const durations = [], waits = [], metrics = [];
+  const durations = [], waits = [], metrics = [], closedDurations = [], closedWaits = [];
   const costs = new Map();
   for (const record of rows) {
     status[record.status] = (status[record.status] ?? 0) + 1;
     if (record.duration !== null) durations.push(record.duration);
     if (record.wait !== null) waits.push(record.wait);
+    if (['completed','failed','cancelled','blocked'].includes(record.status)) {
+      if (record.duration !== null) closedDurations.push(record.duration);
+      if (record.wait !== null) closedWaits.push(record.wait);
+    }
     if (record.metric !== null) metrics.push(record.metric);
     if (record.cost !== null) {
       const key = record.currency || 'unspecified';
@@ -142,8 +146,13 @@ function summarize(rows) {
     }
   }
   const closed = ['completed','failed','cancelled','blocked'].reduce((total, key) => total + (status[key] ?? 0), 0);
-  return { rows: rows.length, status, closed, completionRate: closed ? (status.completed ?? 0) / closed : null,
-    duration: distribution(durations), wait: distribution(waits), metric: distribution(metrics), costs: [...costs] };
+  const open = status.open ?? 0, unknown = status.unknown ?? 0;
+  const completed = status.completed ?? 0;
+  return { rows: rows.length, status, closed, open, unknown, completionRate: closed ? completed / closed : null,
+    observedCompletionRate: closed + open ? completed / (closed + open) : null,
+    duration: distribution(durations), wait: distribution(waits),
+    closedDuration: distribution(closedDurations), closedWait: distribution(closedWaits),
+    metric: distribution(metrics), costs: [...costs] };
 }
 
 export function evaluateRecords(rows, mapping, groupBy = 'agent') {
@@ -186,6 +195,7 @@ export function evaluateRecords(rows, mapping, groupBy = 'agent') {
   }
   return {
     input: rows.length, repeats, conflicts: [...conflicts], unidentified: unidentified.length,
+    measurementScope: 'accepted records in supplied dataset; whole-run completeness unverified',
     summary: summarize(accepted), dated, datedClosed,
     observationSeconds: last > first ? (last - first) / 1000 : null,
     daily: [...days].sort(([a], [b]) => a.localeCompare(b)),
