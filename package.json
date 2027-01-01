@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@capacitor/android": "^8.6.2",
-    "@capacitor/core": "^8.6.2",
+    "@capacitor/core": "^9.2.1",
     "@vercel/blob": "^3.0.1"
   },
   "devDependencies": {
