@@ -73,7 +73,9 @@ An array of events, or an object with `contract` and `events`. Up to 50,000 even
 }
 ```
 
-`status` is `completed`, `failed`, `blocked` or `cancelled`. Do not put personal data or secrets in the file.
+`status` is `completed`, `failed`, `blocked` or `cancelled`. Do not put personal data or secrets in the file. When provided, the event-level `schema_version` must be `1.0`; legacy events without the field are allowed. The legacy event report excludes repeated transmissions and conflicting event IDs before filtering. Completion refers to valid closed events; open observations and source quality are reported separately. Costs are never summed across currencies. The Data Lab calculates exact percentiles of the accepted input records, not an assumed complete run.
+
+For offline controlled experiments, see [synthetic paired-run contract](docs/controlled-run.md). The live overview is a heuristic snapshot and does not prove full request-cohort outcomes.
 
 ## Limits
 

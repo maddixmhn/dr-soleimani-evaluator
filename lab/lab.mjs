@@ -116,16 +116,19 @@ function pager(prefix, index, total) {
 function renderReport() {
   const { summary: s, repeats, conflicts, unidentified, input, dated, observationSeconds } = report;
   const ratio = s.completionRate == null ? '—' : value(100 * s.completionRate) + '٪';
-  el('kpis').replaceChildren(meta('رکوردهای تحلیل‌شده', value(s.rows)), meta('نرخ تکمیل', ratio),
+  el('kpis').replaceChildren(meta('رکوردهای تحلیل‌شده', value(s.rows)), meta('نرخ تکمیل رویدادهای بسته', ratio),
     meta('P95 اجرای ثبت‌شده (ms)', value(s.duration.p95)), meta('P95 انتظار ثبت‌شده (ms)', value(s.wait.p95)),
     meta('نرخ ثبت بر ثانیه', observationSeconds ? value(dated / observationSeconds) : '—'));
   const quality = [
     'ورودی ' + value(input), 'تکرار کنارگذاشته‌شده ' + value(repeats), 'شناسهٔ متناقض ' + value(conflicts.length),
     'بی‌شناسه ' + value(unidentified), 'زمان‌دار ' + value(dated), 'نهایی ' + value(s.closed),
-    'وضعیت نامشخص ' + value(s.status.unknown ?? 0),
+    'وضعیت باز ' + value(s.open), 'وضعیت نامشخص ' + value(s.unknown),
+    'تکمیل از بسته و باز ' + (s.observedCompletionRate == null ? '—' : value(100*s.observedCompletionRate)+'٪'),
+    'صدک دقیق رکوردهای پذیرفته‌شدهٔ این فایل؛ کامل بودن کل اجرا تأیید نشده است',
   ];
   el('quality').textContent = quality.join(' · ');
-  const measures = [['اجرای ثبت‌شده (ms)', s.duration], ['انتظار ثبت‌شده (ms)', s.wait]];
+  const measures = [['اجرای ثبت‌شده (ms)', s.duration], ['انتظار ثبت‌شده (ms)', s.wait],
+    ['اجرای رویدادهای بسته (ms)', s.closedDuration], ['انتظار رویدادهای بسته (ms)', s.closedWait]];
   if (report.mapping.metric) measures.push([report.mapping.metric, s.metric]);
   el('distribution').replaceChildren(...measures.map(([title, detail]) =>
     row([title, value(detail.n), value(detail.p50), value(detail.p95), value(detail.p99), value(detail.mean)])));
